@@ -1,14 +1,14 @@
 """PII masking and unmasking for Vietnamese text (SĐT, CCCD, số tài khoản)."""
 
 import re
-from typing import Any
 
-from app.types import MaskResult
+from app.types import MaskResult, PIIEntity
 
 PII_PATTERNS: dict[str, re.Pattern[str]] = {
     "CCCD": re.compile(r"(?<!\d)(?:0\d{2}[0-3]\d{2}\d{6}|\d{12})(?!\d)"),
     "PHONE": re.compile(r"(?<!\d)(?:\+84[\s.-]?|0)[35789](?:[\s.-]?\d){8}(?!\d)"),
-    "BANK_ACCOUNT": re.compile(
+    # 2. Đổi khóa từ BANK_ACCOUNT -> ACCOUNT
+    "ACCOUNT": re.compile(
         r"(?i)(?:stk|số\s*tài\s*khoản|tài\s*khoản|account|acc)"
         r"(?:[\s:.-]*|(?:\s+[^\W\d_]+){1,3}\s*:\s*)([0-9]{8,16})(?!\d)"
     ),
@@ -18,20 +18,21 @@ PII_PATTERNS: dict[str, re.Pattern[str]] = {
 _SESSION_STORE: dict[str, dict[str, str]] = {}
 
 
-def detect_pii(text: str) -> list[dict[str, Any]]:
+# 4. Đổi tên hàm thành find_regex_entities và kiểu trả về thành list[PIIEntity]
+def find_regex_entities(text: str) -> list[PIIEntity]:
     """Phát hiện các thực thể PII (CCCD, SĐT, số tài khoản) trong văn bản.
 
     Args:
         text: Chuỗi văn bản đầu vào cần kiểm tra.
 
     Returns:
-        Danh sách dictionary chứa thông tin thực thể (type, value, start, end).
+        Danh sách đối tượng PIIEntity (type, text, start, end).
     """
-    findings: list[dict[str, Any]] = []
+    findings: list[PIIEntity] = []
 
     for pii_type, pattern in PII_PATTERNS.items():
         for match in pattern.finditer(text):
-            if pii_type == "BANK_ACCOUNT":
+            if pii_type == "ACCOUNT":
                 value = match.group(1)
                 start, end = match.span(1)
             else:
@@ -39,19 +40,19 @@ def detect_pii(text: str) -> list[dict[str, Any]]:
                 start, end = match.span(0)
 
             # Tránh trùng lặp nếu chuỗi 12 chữ số khớp chéo giữa CCCD và STK
-            if any(f["start"] <= start and end <= f["end"] for f in findings):
+            if any(f.start <= start and end <= f.end for f in findings):
                 continue
 
             findings.append(
-                {
-                    "type": pii_type,
-                    "value": value,
-                    "start": start,
-                    "end": end,
-                }
+                PIIEntity(
+                    type=pii_type,
+                    text=value,
+                    start=start,
+                    end=end,
+                )
             )
 
-    findings.sort(key=lambda item: item["start"])
+    findings.sort(key=lambda item: item.start)
     return findings
 
 
@@ -63,20 +64,19 @@ def mask(text: str, session_id: str) -> MaskResult:
         session_id: Mã định danh phiên làm việc để khôi phục dữ liệu khi cần.
 
     Returns:
-        Đối tượng MaskResult gồm văn bản đã che và danh sách thực thể phát hiện được.
+        Đối tượng MaskResult gồm văn bản đã che và danh sách PIIEntity trên văn bản gốc.
     """
-    findings = detect_pii(text)
-    if not findings:
+    entities = find_regex_entities(text)
+    if not entities:
         return MaskResult(masked_text=text, entities=[])
 
     session_map = _SESSION_STORE.setdefault(session_id, {})
-    type_counters: dict[str, int] = {}
-    entities: list[dict[str, Any]] = []
+    replacements: list[tuple[int, int, str]] = []
 
-    # Gán placeholder theo thứ tự xuất hiện từ trái sang phải (vd: [PHONE_1], [PHONE_2])
-    for item in findings:
-        pii_type = item["type"]
-        value = item["value"]
+    # 1. Gán placeholder theo định dạng ngoặc nhọn <TYPE_N> (vd: <PHONE_1>, <ACCOUNT_1>)
+    for item in entities:
+        pii_type = item.type
+        value = item.text
 
         # Tái sử dụng placeholder nếu giá trị này đã xuất hiện trước đó trong cùng session
         existing_placeholder = next(
@@ -90,29 +90,20 @@ def mask(text: str, session_id: str) -> MaskResult:
             existing_indices = [
                 int(ph.rsplit("_", 1)[1][:-1])
                 for ph in session_map
-                if ph.startswith(f"[{pii_type}_")
+                if ph.startswith(f"<{pii_type}_")
             ]
             next_idx = max(existing_indices, default=0) + 1
-            type_counters[pii_type] = next_idx
-            placeholder = f"[{pii_type}_{next_idx}]"
+            placeholder = f"<{pii_type}_{next_idx}>"
             session_map[placeholder] = value
 
-        entities.append(
-            {
-                "type": pii_type,
-                "value": value,
-                "placeholder": placeholder,
-                "start": item["start"],
-                "end": item["end"],
-            }
-        )
+        replacements.append((item.start, item.end, placeholder))
 
     # Thay thế từ cuối lên đầu để không làm lệch chỉ số start/end
     masked_text = text
-    for ent in reversed(entities):
-        start, end = ent["start"], ent["end"]
-        masked_text = masked_text[:start] + ent["placeholder"] + masked_text[end:]
+    for start, end, placeholder in reversed(replacements):
+        masked_text = masked_text[:start] + placeholder + masked_text[end:]
 
+    # 3. Trả về danh sách PIIEntity với start/end tính trên văn bản gốc
     return MaskResult(masked_text=masked_text, entities=entities)
 
 
@@ -131,7 +122,7 @@ def unmask(text: str, session_id: str) -> str:
         return text
 
     unmasked_text = text
-    # Sắp xếp key giảm dần theo độ dài để tránh thay thế nhầm (vd: [PHONE_1] vs [PHONE_10])
+    # Sắp xếp key giảm dần theo độ dài để tránh thay thế nhầm (vd: <PHONE_1> vs <PHONE_10>)
     for placeholder in sorted(session_map.keys(), key=len, reverse=True):
         unmasked_text = unmasked_text.replace(placeholder, session_map[placeholder])
 
