@@ -106,7 +106,7 @@ def retrieve(query: str, role: str, k: int = 3) -> list[Doc]:
     bm25 = BM25Okapi(corpus_tokens)
     scores = bm25.get_scores(query_tokens)
 
-    # 4. Chỉ giữ tài liệu có điểm > 0 và sắp xếp điểm cao lên trước
+    # 4. Chỉ giữ tài liệu có chung ít nhất một token với câu hỏi, sắp xếp điểm cao lên trước
     scored_docs = [
         (float(score), entry.doc)
         for score, entry in zip(scores, allowed_entries)
