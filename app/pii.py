@@ -1,147 +1,99 @@
-"""PII masking and unmasking for Vietnamese text (SĐT, CCCD, số tài khoản)."""
+"""PII detection, masking and restoring for Vietnamese text (phone, CCCD, bank account).
+
+Follows docs/interface_contract.md:
+  - token format: <PHONE_1>, <CCCD_1>, <ACCOUNT_1>   (NAME is added by the NER issue)
+  - mask(text, session_id)   -> MaskResult(masked_text, entities: list[PIIEntity])
+  - unmask(text, session_id) -> str
+  - find_regex_entities(text) -> list[PIIEntity]  (start/end index the ORIGINAL text)
+
+Within one session_id the same original value always gets the same token, and a new value
+gets the next number for its type (the pipeline calls mask() several times per session:
+the question, then every retrieved document).
+The token -> original map lives only in memory, per session, and is never logged.
+"""
 
 import re
-from typing import Any
 
-from app.types import MaskResult
+from app.types import MaskResult, PIIEntity
 
+# The order matters when two patterns overlap: the first one wins.
+# ACCOUNT needs a keyword ("STK", "số tài khoản"...), so it is the most specific and goes first;
+# a bare 12-digit number is a CCCD only when no account keyword claims it.
 PII_PATTERNS: dict[str, re.Pattern[str]] = {
-    "CCCD": re.compile(r"(?<!\d)(?:0\d{2}[0-3]\d{2}\d{6}|\d{12})(?!\d)"),
-    "PHONE": re.compile(r"(?<!\d)(?:\+84[\s.-]?|0)[35789](?:[\s.-]?\d){8}(?!\d)"),
-    "BANK_ACCOUNT": re.compile(
+    "ACCOUNT": re.compile(
         r"(?i)(?:stk|số\s*tài\s*khoản|tài\s*khoản|account|acc)"
+        # keyword + (separators | 1-3 filler words followed by ':') + 8-16 digits
         r"(?:[\s:.-]*|(?:\s+[^\W\d_]+){1,3}\s*:\s*)([0-9]{8,16})(?!\d)"
     ),
+    "PHONE": re.compile(r"(?<!\d)(?:\+84[\s.-]?|0)[35789](?:[\s.-]?\d){8}(?!\d)"),
+    "CCCD": re.compile(r"(?<!\d)(?:0\d{2}[0-3]\d{2}\d{6}|\d{12})(?!\d)"),
 }
 
-# Lưu ánh xạ placeholder -> giá trị gốc theo từng session_id để phục vụ unmask()
+# session_id -> {token: original value}
 _SESSION_STORE: dict[str, dict[str, str]] = {}
 
+# Matches a token even if the LLM changed its case or added spaces: "<phone_1>", "< PHONE_1 >".
+_TOKEN_RE = re.compile(r"<\s*([A-Za-z]+_\d+)\s*>")
 
-def detect_pii(text: str) -> list[dict[str, Any]]:
-    """Phát hiện các thực thể PII (CCCD, SĐT, số tài khoản) trong văn bản.
 
-    Args:
-        text: Chuỗi văn bản đầu vào cần kiểm tra.
-
-    Returns:
-        Danh sách dictionary chứa thông tin thực thể (type, value, start, end).
-    """
-    findings: list[dict[str, Any]] = []
-
+def find_regex_entities(text: str) -> list[PIIEntity]:
+    """Find PII with regular expressions. Positions refer to the original text."""
+    found: list[PIIEntity] = []
     for pii_type, pattern in PII_PATTERNS.items():
         for match in pattern.finditer(text):
-            if pii_type == "BANK_ACCOUNT":
-                value = match.group(1)
-                start, end = match.span(1)
-            else:
-                value = match.group(0)
-                start, end = match.span(0)
-
-            # Tránh trùng lặp nếu chuỗi 12 chữ số khớp chéo giữa CCCD và STK
-            if any(f["start"] <= start and end <= f["end"] for f in findings):
-                continue
-
-            findings.append(
-                {
-                    "type": pii_type,
-                    "value": value,
-                    "start": start,
-                    "end": end,
-                }
+            # ACCOUNT captures only the digits (group 1); the others use the whole match.
+            group = 1 if pii_type == "ACCOUNT" else 0
+            start, end = match.span(group)
+            if any(e.start < end and start < e.end for e in found):
+                continue  # overlaps something already found by a higher-priority pattern
+            found.append(
+                PIIEntity(type=pii_type, text=match.group(group), start=start, end=end)
             )
+    found.sort(key=lambda e: e.start)
+    return found
 
-    findings.sort(key=lambda item: item["start"])
-    return findings
+
+def _token_for(session_map: dict[str, str], pii_type: str, value: str) -> str:
+    """Reuse the token of a value already seen in this session, or create the next one."""
+    prefix = f"<{pii_type}_"
+    for token, original in session_map.items():
+        if token.startswith(prefix) and original == value:
+            return token
+    number = sum(1 for token in session_map if token.startswith(prefix)) + 1
+    token = f"{prefix}{number}>"
+    session_map[token] = value
+    return token
 
 
 def mask(text: str, session_id: str) -> MaskResult:
-    """Che giấu PII trong văn bản bằng placeholder đánh số và lưu vào session.
-
-    Args:
-        text: Chuỗi văn bản gốc chứa dữ liệu nhạy cảm.
-        session_id: Mã định danh phiên làm việc để khôi phục dữ liệu khi cần.
-
-    Returns:
-        Đối tượng MaskResult gồm văn bản đã che và danh sách thực thể phát hiện được.
-    """
-    findings = detect_pii(text)
-    if not findings:
+    """Replace PII with numbered tokens and remember the originals for this session."""
+    entities = find_regex_entities(text)
+    if not entities:
         return MaskResult(masked_text=text, entities=[])
 
     session_map = _SESSION_STORE.setdefault(session_id, {})
-    type_counters: dict[str, int] = {}
-    entities: list[dict[str, Any]] = []
+    tokens = [_token_for(session_map, e.type, e.text) for e in entities]
 
-    # Gán placeholder theo thứ tự xuất hiện từ trái sang phải (vd: [PHONE_1], [PHONE_2])
-    for item in findings:
-        pii_type = item["type"]
-        value = item["value"]
-
-        # Tái sử dụng placeholder nếu giá trị này đã xuất hiện trước đó trong cùng session
-        existing_placeholder = next(
-            (ph for ph, orig in session_map.items() if orig == value),
-            None,
-        )
-
-        if existing_placeholder:
-            placeholder = existing_placeholder
-        else:
-            existing_indices = [
-                int(ph.rsplit("_", 1)[1][:-1])
-                for ph in session_map
-                if ph.startswith(f"[{pii_type}_")
-            ]
-            next_idx = max(existing_indices, default=0) + 1
-            type_counters[pii_type] = next_idx
-            placeholder = f"[{pii_type}_{next_idx}]"
-            session_map[placeholder] = value
-
-        entities.append(
-            {
-                "type": pii_type,
-                "value": value,
-                "placeholder": placeholder,
-                "start": item["start"],
-                "end": item["end"],
-            }
-        )
-
-    # Thay thế từ cuối lên đầu để không làm lệch chỉ số start/end
-    masked_text = text
-    for ent in reversed(entities):
-        start, end = ent["start"], ent["end"]
-        masked_text = masked_text[:start] + ent["placeholder"] + masked_text[end:]
-
-    return MaskResult(masked_text=masked_text, entities=entities)
+    # Replace from the end so earlier start/end indexes stay valid.
+    masked = text
+    for entity, token in reversed(list(zip(entities, tokens))):
+        masked = masked[: entity.start] + token + masked[entity.end :]
+    return MaskResult(masked_text=masked, entities=entities)
 
 
 def unmask(text: str, session_id: str) -> str:
-    """Khôi phục các placeholder PII về giá trị gốc dựa trên session_id.
-
-    Args:
-        text: Văn bản phản hồi từ LLM chứa các thẻ placeholder.
-        session_id: Mã định danh phiên làm việc tương ứng lúc gọi mask().
-
-    Returns:
-        Văn bản đã được điền lại giá trị PII gốc.
-    """
+    """Put the original values back. Unknown tokens are left unchanged."""
     session_map = _SESSION_STORE.get(session_id)
     if not session_map:
         return text
 
-    unmasked_text = text
-    # Sắp xếp key giảm dần theo độ dài để tránh thay thế nhầm (vd: [PHONE_1] vs [PHONE_10])
-    for placeholder in sorted(session_map.keys(), key=len, reverse=True):
-        unmasked_text = unmasked_text.replace(placeholder, session_map[placeholder])
+    def restore(match: re.Match[str]) -> str:
+        return session_map.get(f"<{match.group(1).upper()}>", match.group(0))
 
-    return unmasked_text
+    # One pass: restored values are never scanned again for tokens.
+    return _TOKEN_RE.sub(restore, text)
 
 
 def clear_session(session_id: str) -> None:
-    """Xóa dữ liệu ánh xạ PII của một phiên khi kết thúc hội thoại.
-
-    Args:
-        session_id: Mã định danh phiên cần dọn dẹp.
-    """
+    """Forget the token map of a session (called when a conversation or request ends)."""
     _SESSION_STORE.pop(session_id, None)
