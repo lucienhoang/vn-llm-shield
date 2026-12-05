@@ -1,0 +1,101 @@
+id,text,entities
+1,Vui lòng liên hệ số 0912345678 để xác nhận đơn hàng.,"[{""type"": ""PHONE"", ""text"": ""0912345678"", ""start"": 20, ""end"": 30}]"
+2,Số căn cước công dân của tôi là 046095001234.,"[{""type"": ""CCCD"", ""text"": ""046095001234"", ""start"": 32, ""end"": 44}]"
+3,Chuyển khoản học phí vào STK: 19034567890123 giúp mình nhé.,"[{""type"": ""ACCOUNT"", ""text"": ""19034567890123"", ""start"": 30, ""end"": 44}]"
+4,Hôm nay thời tiết ở Hà Nội khá mát mẻ và dễ chịu.,[]
+5,Liên hệ anh Minh qua số +84 987 654 321 trong giờ hành chính.,"[{""type"": ""NAME"", ""text"": ""Minh"", ""start"": 12, ""end"": 16}, {""type"": ""PHONE"", ""text"": ""+84 987 654 321"", ""start"": 24, ""end"": 39}]"
+6,Mã đơn hàng 8829104829104829 đã được bàn giao cho đơn vị vận chuyển.,[]
+7,Khách hàng cung cấp CCCD 079092004567 và SĐT 0908.112.233.,"[{""type"": ""CCCD"", ""text"": ""079092004567"", ""start"": 25, ""end"": 37}, {""type"": ""PHONE"", ""text"": ""0908.112.233"", ""start"": 45, ""end"": 57}]"
+8,Tổng giá trị hợp đồng quý 3 đạt 250000000 đồng.,[]
+9,Số tài khoản nhận hoàn tiền: 0011004567890 tại Vietcombank.,"[{""type"": ""ACCOUNT"", ""text"": ""0011004567890"", ""start"": 29, ""end"": 42}]"
+10,Gọi gấp cho chị Lan theo số 035-678-9012 trước 5 giờ chiều.,"[{""type"": ""NAME"", ""text"": ""Lan"", ""start"": 16, ""end"": 19}, {""type"": ""PHONE"", ""text"": ""035-678-9012"", ""start"": 28, ""end"": 40}]"
+11,Mã số thuế doanh nghiệp là 0101243150-001.,[]
+12,"Nhân sự mới sinh năm 1998, số CCCD 001198003421.","[{""type"": ""CCCD"", ""text"": ""001198003421"", ""start"": 35, ""end"": 47}]"
+13,Vui lòng thanh toán về acc 8866442200 trước ngày 20.,"[{""type"": ""ACCOUNT"", ""text"": ""8866442200"", ""start"": 27, ""end"": 37}]"
+14,"Tọa độ GPS ghi nhận tại trạm là 10.762622, 106.660172.",[]
+15,Tôi dùng hai số là 0868123456 và 0779654321.,"[{""type"": ""PHONE"", ""text"": ""0868123456"", ""start"": 19, ""end"": 29}, {""type"": ""PHONE"", ""text"": ""0779654321"", ""start"": 33, ""end"": 43}]"
+16,Số lô sản xuất LOT123456789012 không đạt kiểm định.,[]
+17,"Thông tin chủ thẻ: CCCD 034088009911, STK 102030405060.","[{""type"": ""CCCD"", ""text"": ""034088009911"", ""start"": 24, ""end"": 36}, {""type"": ""ACCOUNT"", ""text"": ""102030405060"", ""start"": 42, ""end"": 54}]"
+18,Số tổng đài chăm sóc khách hàng 19001234 hoạt động 24/7.,[]
+19,Gửi mã OTP về số điện thoại 0582345678 cho tôi.,"[{""type"": ""PHONE"", ""text"": ""0582345678"", ""start"": 28, ""end"": 38}]"
+20,Dãy số 123456789012345678 là mã hash nội bộ của hệ thống.,[]
+21,Đề nghị kiểm tra lại số căn cước 024091007788 trên hồ sơ.,"[{""type"": ""CCCD"", ""text"": ""024091007788"", ""start"": 33, ""end"": 45}]"
+22,Tài khoản ngân hàng 31410001234567 bị tạm khóa giao dịch.,"[{""type"": ""ACCOUNT"", ""text"": ""31410001234567"", ""start"": 20, ""end"": 34}]"
+23,Phiên bản phần mềm v2.04.20261120 vừa được cập nhật.,[]
+24,Số máy lẻ nội bộ của phòng kế toán là 02838221234.,[]
+25,Anh Hùng đổi sang số mới 0934 555 666 rồi bạn ơi.,"[{""type"": ""NAME"", ""text"": ""Hùng"", ""start"": 4, ""end"": 8}, {""type"": ""PHONE"", ""text"": ""0934 555 666"", ""start"": 25, ""end"": 37}]"
+26,Hồ sơ vay vốn gồm CCCD 052094001122 và SĐT 0914223344.,"[{""type"": ""CCCD"", ""text"": ""052094001122"", ""start"": 23, ""end"": 35}, {""type"": ""PHONE"", ""text"": ""0914223344"", ""start"": 43, ""end"": 53}]"
+27,Mật khẩu tạm thời của bạn là Abc123456789.,[]
+28,Chuyển tiền vào số tài khoản: 0451000334455 tên người nhận Nguyễn Văn B.,"[{""type"": ""ACCOUNT"", ""text"": ""0451000334455"", ""start"": 30, ""end"": 43}, {""type"": ""NAME"", ""text"": ""Nguyễn Văn B"", ""start"": 59, ""end"": 71}]"
+29,Sản phẩm có mã vạch EAN-13 là 8934563123456.,[]
+30,Liên hệ Zalo 0977.889.900 để nhận báo giá chi tiết.,"[{""type"": ""PHONE"", ""text"": ""0977.889.900"", ""start"": 13, ""end"": 25}]"
+31,Người đại diện pháp luật mang CCCD số 038085006677.,"[{""type"": ""CCCD"", ""text"": ""038085006677"", ""start"": 38, ""end"": 50}]"
+32,Đơn vị đã giải ngân 1200000000 VND cho dự án.,[]
+33,Ghi rõ nội dung chuyển khoản kèm STK 990011223344.,"[{""type"": ""ACCOUNT"", ""text"": ""990011223344"", ""start"": 37, ""end"": 49}]"
+34,Mã bưu chính khu vực thành phố Huế là 49000.,[]
+35,Khách báo mất giấy tờ gồm căn cước 048096008899 và điện thoại 0812345678.,"[{""type"": ""CCCD"", ""text"": ""048096008899"", ""start"": 35, ""end"": 47}, {""type"": ""PHONE"", ""text"": ""0812345678"", ""start"": 62, ""end"": 72}]"
+36,Số hiệu chuyến bay VN0912345678 bị hoãn 30 phút.,[]
+37,Bạn gọi thử số +84905123456 xem có ai nghe máy không.,"[{""type"": ""PHONE"", ""text"": ""+84905123456"", ""start"": 15, ""end"": 27}]"
+38,Biên lai thu tiền số 00001234567890 đã được xuất.,[]
+39,Tài khoản 0071000987654 vừa nhận được biến động số dư.,"[{""type"": ""ACCOUNT"", ""text"": ""0071000987654"", ""start"": 10, ""end"": 23}]"
+40,Cuộc họp bắt đầu lúc 09:30 sáng ngày 20/11/2026.,[]
+41,Xác minh danh tính qua CCCD 019093005544 thành công.,"[{""type"": ""CCCD"", ""text"": ""019093005544"", ""start"": 28, ""end"": 40}]"
+42,Số điện thoại bàn công ty là 024 3776 5432.,[]
+43,Nhắn tin qua số 0399887766 để lấy địa chỉ kho.,"[{""type"": ""PHONE"", ""text"": ""0399887766"", ""start"": 16, ""end"": 26}]"
+44,"Trọn bộ thông tin: SĐT 0961820095, CCCD 046097001122, STK 19036677889900.","[{""type"": ""PHONE"", ""text"": ""0961820095"", ""start"": 23, ""end"": 33}, {""type"": ""CCCD"", ""text"": ""046097001122"", ""start"": 40, ""end"": 52}, {""type"": ""ACCOUNT"", ""text"": ""19036677889900"", ""start"": 58, ""end"": 72}]"
+45,Mã giao dịch VNPAY 140928374655443322 thành công.,[]
+46,Chuyển khoản qua account: 667788990011 giúp em.,"[{""type"": ""ACCOUNT"", ""text"": ""667788990011"", ""start"": 26, ""end"": 38}]"
+47,Nhiệt độ CPU hiện tại duy trì ở mức 65 độ C.,[]
+48,Gọi số 0702 334 455 gặp bộ phận kỹ thuật.,"[{""type"": ""PHONE"", ""text"": ""0702 334 455"", ""start"": 7, ""end"": 19}]"
+49,Số thẻ BHYT DN4010123456789 vẫn còn hiệu lực.,[]
+50,Cập nhật số CCCD mới 060099002233 lên hệ thống thuế.,"[{""type"": ""CCCD"", ""text"": ""060099002233"", ""start"": 21, ""end"": 33}]"
+51,Mã container MSCU1234567 đang nằm tại cảng Cát Lái.,[]
+52,Số tài khoản 12345678 (ACB) của chi nhánh miền Trung.,"[{""type"": ""ACCOUNT"", ""text"": ""12345678"", ""start"": 13, ""end"": 21}]"
+53,Liên hệ hotline 18005454 để được hỗ trợ miễn phí.,[]
+54,Số di động cá nhân: 0888 999 111.,"[{""type"": ""PHONE"", ""text"": ""0888 999 111"", ""start"": 20, ""end"": 32}]"
+55,Dữ liệu huấn luyện có tổng cộng 100000000 bản ghi.,[]
+56,Đối chiếu CCCD 075089004433 trước khi ký hợp đồng.,"[{""type"": ""CCCD"", ""text"": ""075089004433"", ""start"": 15, ""end"": 27}]"
+57,Gửi tiền vào stk 0021000445566 nhé.,"[{""type"": ""ACCOUNT"", ""text"": ""0021000445566"", ""start"": 17, ""end"": 30}]"
+58,Mã xác thực thiết bị UUID 550e8400-e29b-41d4-a716-446655440000.,[]
+59,SĐT phụ huynh: 0945.678.123.,"[{""type"": ""PHONE"", ""text"": ""0945.678.123"", ""start"": 15, ""end"": 27}]"
+60,Tỷ lệ lỗi mô hình giảm từ 0.12345678 xuống 0.01234567.,[]
+61,Khách hàng có CCCD 001095009988 yêu cầu khóa thẻ.,"[{""type"": ""CCCD"", ""text"": ""001095009988"", ""start"": 19, ""end"": 31}]"
+62,Số tài khoản nhận lương: 11223344556677.,"[{""type"": ""ACCOUNT"", ""text"": ""11223344556677"", ""start"": 25, ""end"": 39}]"
+63,Đường dây nóng phản ánh vi phạm 0692345678.,[]
+64,Vui lòng gọi +84-32-123-4567 để xác nhận lịch hẹn.,"[{""type"": ""PHONE"", ""text"": ""+84-32-123-4567"", ""start"": 13, ""end"": 28}]"
+65,Mã vé điện tử 7382910485721 không hợp lệ.,[]
+66,Thông tin định danh: 040092003344 (CCCD gắn chip).,"[{""type"": ""CCCD"", ""text"": ""040092003344"", ""start"": 21, ""end"": 33}]"
+67,Chuyển vào tài khoản 889900112233 ngân hàng MB.,"[{""type"": ""ACCOUNT"", ""text"": ""889900112233"", ""start"": 21, ""end"": 33}]"
+68,Tài liệu tham khảo trang 12345678.,[]
+69,Số điện thoại shipper giao hàng là 0567890123.,"[{""type"": ""PHONE"", ""text"": ""0567890123"", ""start"": 35, ""end"": 45}]"
+70,Mã khách hàng điện lực PE01001234567.,[]
+71,Kiểm tra trùng lặp CCCD 026091006655 và SĐT 0981234567.,"[{""type"": ""CCCD"", ""text"": ""026091006655"", ""start"": 24, ""end"": 36}, {""type"": ""PHONE"", ""text"": ""0981234567"", ""start"": 44, ""end"": 54}]"
+72,Giá bán niêm yết của căn hộ là 3500000000 đồng.,[]
+73,STK nhận cọc: 55667788990011.,"[{""type"": ""ACCOUNT"", ""text"": ""55667788990011"", ""start"": 14, ""end"": 28}]"
+74,Số serial thiết bị SN20260912345678.,[]
+75,Bác sĩ trực cấp cứu hôm nay có SĐT 0913456789.,"[{""type"": ""PHONE"", ""text"": ""0913456789"", ""start"": 35, ""end"": 45}]"
+76,Mã số bảo hiểm xã hội 7912345678 đã được đồng bộ.,[]
+77,Số căn cước 064097007766 bị mờ ảnh mặt trước.,"[{""type"": ""CCCD"", ""text"": ""064097007766"", ""start"": 12, ""end"": 24}]"
+78,Vui lòng chuyển vào acc 22334455667788.,"[{""type"": ""ACCOUNT"", ""text"": ""22334455667788"", ""start"": 24, ""end"": 38}]"
+79,Địa chỉ IP máy chủ là 192.168.100.254.,[]
+80,Số liên lạc khẩn cấp: 0855667788.,"[{""type"": ""PHONE"", ""text"": ""0855667788"", ""start"": 22, ""end"": 32}]"
+81,Mã hợp đồng bảo hiểm HD998877665544.,[]
+82,Hồ sơ gồm CCCD 031090001212 và STK 0041000223344.,"[{""type"": ""CCCD"", ""text"": ""031090001212"", ""start"": 15, ""end"": 27}, {""type"": ""ACCOUNT"", ""text"": ""0041000223344"", ""start"": 35, ""end"": 48}]"
+83,Tốc độ xử lý đạt 15000000 tokens mỗi giây.,[]
+84,Gọi lại cho tôi theo số 0765432109 sau 20h.,"[{""type"": ""PHONE"", ""text"": ""0765432109"", ""start"": 24, ""end"": 34}]"
+85,Số quyết định 123456789012/QĐ-UBND ban hành ngày hôm qua.,[]
+86,Nhập đúng 12 số CCCD 083096003434 để tra cứu.,"[{""type"": ""CCCD"", ""text"": ""083096003434"", ""start"": 21, ""end"": 33}]"
+87,Số tài khoản thụ hưởng: 991122334455.,"[{""type"": ""ACCOUNT"", ""text"": ""991122334455"", ""start"": 24, ""end"": 36}]"
+88,Dãy số ngẫu nhiên 98765432109876543210 trong log.,[]
+89,Liên hệ CSKH qua số +84 834 567 890.,"[{""type"": ""PHONE"", ""text"": ""+84 834 567 890"", ""start"": 20, ""end"": 35}]"
+90,Mã tracking quốc tế RR123456789VN đang thông quan.,[]
+91,Khách hàng khai báo CCCD 017094005656 sai ngày cấp.,"[{""type"": ""CCCD"", ""text"": ""017094005656"", ""start"": 25, ""end"": 37}]"
+92,Chuyển khoản qua STK: 77889900112233.,"[{""type"": ""ACCOUNT"", ""text"": ""77889900112233"", ""start"": 22, ""end"": 36}]"
+93,Ngân sách dự kiến cho quý tới là 450000000 đồng.,[]
+94,Số điện thoại đăng ký tài khoản là 0378901234.,"[{""type"": ""PHONE"", ""text"": ""0378901234"", ""start"": 35, ""end"": 45}]"
+95,Mã định danh thiết bị IMEI 356789012345678.,[]
+96,Xác nhận CCCD 049098007878 và SĐT 0923456789.,"[{""type"": ""CCCD"", ""text"": ""049098007878"", ""start"": 14, ""end"": 26}, {""type"": ""PHONE"", ""text"": ""0923456789"", ""start"": 34, ""end"": 44}]"
+97,Số tài khoản 101010101010 đã được kích hoạt.,"[{""type"": ""ACCOUNT"", ""text"": ""101010101010"", ""start"": 13, ""end"": 25}]"
+98,Khoảng cách từ Trái Đất đến Mặt Trời khoảng 149600000 km.,[]
+99,Liên hệ gấp 0901.222.333 hoặc 0902.444.555.,"[{""type"": ""PHONE"", ""text"": ""0901.222.333"", ""start"": 12, ""end"": 24}, {""type"": ""PHONE"", ""text"": ""0902.444.555"", ""start"": 30, ""end"": 42}]"
+100,Hệ thống vn-llm-shield vận hành ổn định trên môi trường production.,[]
