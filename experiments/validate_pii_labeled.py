@@ -80,7 +80,7 @@ def validate(path=PATH):
 
 
 if __name__ == "__main__":
-    errors, warns, stats = validate()
+    errors, warns, stats = validate(*sys.argv[1:2])
     print(json.dumps(stats, ensure_ascii=False, indent=2))
     for w in warns:
         print("WARN:", w)
