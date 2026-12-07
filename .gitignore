@@ -18,6 +18,7 @@ secrets/
 logs/
 *.log
 *.enc
+.bak
 
 # Model và file nặng
 *.gguf
