@@ -35,6 +35,7 @@ NEGATIVE = [
     "Hệ thống chấm công mới áp dụng từ Thứ Hai.",
     "do van ban nay",
     "Chuyển khoản vào STK: 19034567890123 giúp mình nhé.",
+    "Du lịch Thái Lan cùng gia đình.",
 ]
 
 

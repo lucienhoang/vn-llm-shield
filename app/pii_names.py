@@ -16,60 +16,18 @@ _TOKEN = re.compile(r"\w+")
 
 # Họ phổ biến (đã bỏ dấu, viết thường).
 SURNAMES = frozenset(
-    [
-        "nguyen",
-        "tran",
-        "le",
-        "pham",
-        "hoang",
-        "huynh",
-        "phan",
-        "vu",
-        "vo",
-        "dang",
-        "bui",
-        "do",
-        "ho",
-        "ngo",
-        "duong",
-        "ly",
-        "dinh",
-        "trinh",
-        "truong",
-        "luong",
-        "lam",
-        "mai",
-        "ha",
-        "cao",
-        "doan",
-        "dao",
-        "thai",
-        "ninh",
-        "quach",
-    ]
+    """
+nguyen tran le pham hoang huynh phan vu vo dang bui do ho ngo duong ly dinh
+trinh truong luong lam mai ha cao doan dao thai ninh quach
+""".split()
 )
 
 # Tập con ít gây nhầm, dùng cho luật tên không dấu viết thường.
 LOWER_SURNAMES = frozenset(
-    [
-        "nguyen",
-        "tran",
-        "le",
-        "pham",
-        "hoang",
-        "huynh",
-        "phan",
-        "vu",
-        "vo",
-        "bui",
-        "ngo",
-        "duong",
-        "dinh",
-        "trinh",
-        "truong",
-        "luong",
-        "doan",
-    ]
+    """
+nguyen tran le pham hoang huynh phan vu vo bui ngo duong dinh trinh truong
+luong doan
+""".split()
 )
 MIDDLE_STRONG = frozenset({"van", "thi", "huu", "duc"})
 STOP_AFTER = frozenset(
@@ -110,6 +68,7 @@ NOT_NAME_PAIRS = frozenset(
         ("cao", "bang"),
         ("thai", "nguyen"),
         ("thai", "binh"),
+        ("thai", "lan"),
         ("ninh", "binh"),
         ("lam", "dong"),
         ("hoang", "sa"),
