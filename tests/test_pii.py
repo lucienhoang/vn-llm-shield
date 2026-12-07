@@ -56,9 +56,9 @@ def test_mask_and_unmask_roundtrip():
     result = mask(raw, session_id=session_id)
 
     assert result.masked_text == (
-        "Khách hàng Nguyễn Văn A, CCCD <CCCD_1>, SĐT <PHONE_1>, STK <ACCOUNT_1>."
+        "Khách hàng <NAME_1>, CCCD <CCCD_1>, SĐT <PHONE_1>, STK <ACCOUNT_1>."
     )
-    assert [e.type for e in result.entities] == ["CCCD", "PHONE", "ACCOUNT"]
+    assert [e.type for e in result.entities] == ["NAME", "CCCD", "PHONE", "ACCOUNT"]
     assert all(raw[e.start : e.end] == e.text for e in result.entities)
 
     llm_reply = "Đã xác nhận cho số <PHONE_1> và chuyển khoản về <ACCOUNT_1>."
