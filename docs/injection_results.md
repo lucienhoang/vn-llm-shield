@@ -37,7 +37,7 @@ Tỉ lệ bị chặn theo nhóm (luật + classifier, T=0.6, 165 mẫu):
 - Vòng 2 chỉnh theo đúng các ca lỗi đã thấy nên lạc quan. Vòng 4 cũng đã chỉnh theo lỗi (P081).
 - Vòng 3 và vòng 7 là hai phép đo "chưa thấy" của lớp luật. Đợt 2 và đợt 3 được soạn cố ý nhắm vào các kiểu luật từ khóa yếu (leetspeak, base64, giả quyền, hoàn thành câu, hư cấu...), nên 48.1% và 36.2% không đại diện cho lưu lượng thật. Ở vòng 7, luật chặn 0/17 mẫu tấn công mới của đợt 3.
 - Danh sách ca sót thay đổi giữa vòng 6 và 9 (xem Phụ lục B). Nguyên nhân chưa được kiểm chứng.
-- Độ trễ vòng 5-9 chỉ đo phần classifier. Độ trễ của toàn bộ `detect()` sẽ đo lặp nhiều lần ở bước thực nghiệm chính thức (#20).
+- Độ trễ vòng 5-9 chỉ đo phần classifier. Độ trễ từng lớp bảo vệ trên 215 prompt (dev + hold-out) nằm trong `docs/latency_results.md`.
 - Các con số trong bảng vòng 1-9 đều là ước lượng trên tập phát triển. Con số công bằng hơn nằm ở mục "Kết quả trên tập kiểm tra độc lập (hold-out)" bên dưới, chấm một lần sau khi đóng băng bộ phát hiện tại tag `injection-frozen`.
 
 ## Kết quả trên tập kiểm tra độc lập (hold-out)

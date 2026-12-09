@@ -1,0 +1,7 @@
+layer,n,median_ms,p95_ms,mean_ms,max_ms
+injection.detect (luật + classifier),1075,4.092,7.121,4.606,63.293
+pii.mask (4 loại),1075,0.413,0.951,0.474,1.634
+rag_acl.retrieve (role=employee),1075,0.186,0.359,0.204,1.177
+crypto_log.write (AES-GCM),1075,2.195,2.963,2.178,7.783
+TONG (tổng median),,6.886,11.393,,
+cold_start_detect_ms,,128.5,,,
