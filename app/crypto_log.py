@@ -24,6 +24,17 @@ NONCE_LEN, TAG_LEN = 12, 16
 
 _lock = threading.Lock()
 
+# path -> (kích thước file, số bản ghi) lần ghi gần nhất, để khỏi đọc lại cả file mỗi lần ghi.
+_state: dict[Path, tuple[int, int]] = {}
+
+
+def _next_index(path: Path) -> int:
+    size = path.stat().st_size if path.exists() else 0
+    cached = _state.get(path)
+    if cached and cached[0] == size:  # file chưa bị ai đụng tới: tin số đã nhớ
+        return cached[1]
+    return len(_read_lines(path))  # lần đầu, hoặc file bị sửa ngoài: đếm lại
+
 
 class LogKeyError(RuntimeError):
     """Thiếu khóa hoặc khóa sai định dạng."""
@@ -66,11 +77,12 @@ def write(record: dict) -> None:
     path = log_path()
     with _lock:
         path.parent.mkdir(parents=True, exist_ok=True)
-        index = len(_read_lines(path))
+        index = _next_index(path)
         nonce = os.urandom(NONCE_LEN)
         ct = AESGCM(key).encrypt(nonce, data, _aad(index))
         with path.open("ab") as f:
             f.write(base64.b64encode(nonce + ct) + b"\n")
+        _state[path] = (path.stat().st_size, index + 1)
 
 
 def read_all() -> list[dict]:
