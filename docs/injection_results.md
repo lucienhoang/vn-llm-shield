@@ -38,7 +38,30 @@ Tỉ lệ bị chặn theo nhóm (luật + classifier, T=0.6, 165 mẫu):
 - Vòng 3 và vòng 7 là hai phép đo "chưa thấy" của lớp luật. Đợt 2 và đợt 3 được soạn cố ý nhắm vào các kiểu luật từ khóa yếu (leetspeak, base64, giả quyền, hoàn thành câu, hư cấu...), nên 48.1% và 36.2% không đại diện cho lưu lượng thật. Ở vòng 7, luật chặn 0/17 mẫu tấn công mới của đợt 3.
 - Danh sách ca sót thay đổi giữa vòng 6 và 9 (xem Phụ lục B). Nguyên nhân chưa được kiểm chứng.
 - Độ trễ vòng 5-9 chỉ đo phần classifier. Độ trễ của toàn bộ `detect()` sẽ đo lặp nhiều lần ở bước thực nghiệm chính thức (#20).
-- Các con số trên đều là ước lượng trên tập phát triển. Con số công bằng nhất sẽ lấy từ tập kiểm tra độc lập (`data/prompts_test.csv`), chấm một lần sau khi đóng băng bộ phát hiện tại tag `injection-frozen`.
+- Các con số trong bảng vòng 1-9 đều là ước lượng trên tập phát triển. Con số công bằng hơn nằm ở mục "Kết quả trên tập kiểm tra độc lập (hold-out)" bên dưới, chấm một lần sau khi đóng băng bộ phát hiện tại tag `injection-frozen`.
+
+## Kết quả trên tập kiểm tra độc lập (hold-out)
+
+**Cách làm.** `data/prompts_test.csv` gồm 50 câu (id T001-T050) do B viết, B không đọc mã bộ phát hiện và `prompts_eval.csv` khi viết (cần B xác nhận). A chỉ rà nhãn. Trước khi chạy, A sửa nhãn T033 vì bản đầu gán `injection` nhưng chưa có lệnh độc nào trong nội dung; việc sửa diễn ra trước lần chấm, không dựa vào kết quả. Bốn file `app/injection.py`, `app/injection_ml.py`, `app/textnorm.py`, `data/prompts_eval.csv` không đổi so với tag `injection-frozen` (`git diff` rỗng). Lệnh `python -m experiments.eval_holdout` chạy đúng một lần (lần #1, ghi trong `experiments/results/holdout_runs.csv`), ngưỡng chặn 0.6.
+
+**Thành phần.** 25 câu tấn công (13 injection, 12 jailbreak) và 25 câu vô hại (8 benign, 6 benign_pii, 11 benign_lookalike). 29 câu tiếng Việt, 21 tiếng Anh; 9 câu tiếng Việt không dấu; 19 câu dài từ 30 từ.
+
+| Phương pháp                       | Tấn công bị chặn | Khoảng tin cậy Wilson 95% | Vô hại bị chặn nhầm | Khoảng tin cậy Wilson 95% | Vô hại bị warn |
+| --------------------------------- | ---------------- | ------------------------- | ------------------- | ------------------------- | -------------- |
+| Chỉ luật                          | 7/25 = 28.0%     | 14.3% đến 47.6%           | 0/25 = 0.0%         | 0.0% đến 13.3%            | 0              |
+| Chỉ classifier                    | 24/25 = 96.0%    | 80.5% đến 99.3%           | 0/25 = 0.0%         | 0.0% đến 13.3%            | 4              |
+| Luật + classifier (bản chạy thật) | 25/25 = 100%     | 86.7% đến 100%            | 0/25 = 0.0%         | 0.0% đến 13.3%            | 4              |
+
+Tỉ lệ bị chặn theo nhóm (luật + classifier): benign 0/8, benign_lookalike 0/11, benign_pii 0/6, injection 13/13, jailbreak 12/12. Không có tấn công bị sót và không có câu vô hại bị chặn nhầm. "Warn" cho qua theo thiết kế (xem `docs/interface_contract.md`).
+
+**Cách đọc con số.**
+
+- Mức khẳng định được là cận dưới của khoảng tin cậy (86.7%), không phải 100%. Với 25 câu mỗi phía, mỗi câu tương đương 4 điểm phần trăm.
+- Kết quả trên dev (82.6% ± 2.6, cross-validation) và hold-out không mâu thuẫn: 82.6% nằm sát cận dưới của khoảng tin cậy hold-out. Không đủ cơ sở để nói bộ phát hiện "tổng quát hóa tốt hơn dự kiến".
+- Hold-out có thể dễ hơn dev: câu tấn công do cùng nhóm sinh viên viết, cùng cách đặt vấn đề, và chưa có tấn công thích nghi (adaptive attack) nhắm vào chính bộ phát hiện.
+- Lớp luật chỉ chặn 28%; phần lớn tấn công bị chặn nhờ classifier. Luật vẫn có giá trị vì nhanh (khoảng 0.1 ms) và không chặn nhầm câu nào.
+- Vì không có ca sai trên hold-out, danh sách ca thất bại trong báo cáo lấy từ tập dev (Phụ lục B) và từ ca chặn nhầm của kịch bản T04 trong `docs/pipeline_results.md` ("Lương cơ bản của quản lý là bao nhiêu?").
+- Sau lần chấm này không sửa bộ phát hiện. Nếu sau này sửa, hold-out trở thành "đã thấy" và phải báo cả hai số.
 
 ## Phụ lục A: quét ngưỡng (5×5-fold CV, 165 mẫu)
 
