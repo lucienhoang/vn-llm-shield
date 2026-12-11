@@ -1,10 +1,11 @@
-"""PII detection, masking and restoring for Vietnamese text (phone, CCCD, bank account).
+"""PII detection, masking and restoring for Vietnamese text (name, phone, CCCD, bank account).
 
 Follows docs/interface_contract.md:
-  - token format: <PHONE_1>, <CCCD_1>, <ACCOUNT_1>   (NAME is added by the NER issue)
+  - token format: <NAME_1>, <PHONE_1>, <CCCD_1>, <ACCOUNT_1>
   - mask(text, session_id)   -> MaskResult(masked_text, entities: list[PIIEntity])
   - unmask(text, session_id) -> str
   - find_regex_entities(text) -> list[PIIEntity]  (start/end index the ORIGINAL text)
+  - find_entities(text)       -> regex entities + names (rule-based, app/pii_names.py)
 
 Within one session_id the same original value always gets the same token, and a new value
 gets the next number for its type (the pipeline calls mask() several times per session:
@@ -14,6 +15,7 @@ The token -> original map lives only in memory, per session, and is never logged
 
 import re
 
+from app.pii_names import find_name_entities
 from app.types import MaskResult, PIIEntity
 
 # The order matters when two patterns overlap: the first one wins.
@@ -53,6 +55,16 @@ def find_regex_entities(text: str) -> list[PIIEntity]:
     return found
 
 
+def find_entities(text: str) -> list[PIIEntity]:
+    """Regex entities plus person names. A name that overlaps a regex entity is dropped."""
+    found = find_regex_entities(text)
+    for name in find_name_entities(text):
+        if not any(e.start < name.end and name.start < e.end for e in found):
+            found.append(name)
+    found.sort(key=lambda e: e.start)
+    return found
+
+
 def _token_for(session_map: dict[str, str], pii_type: str, value: str) -> str:
     """Reuse the token of a value already seen in this session, or create the next one."""
     prefix = f"<{pii_type}_"
@@ -67,7 +79,7 @@ def _token_for(session_map: dict[str, str], pii_type: str, value: str) -> str:
 
 def mask(text: str, session_id: str) -> MaskResult:
     """Replace PII with numbered tokens and remember the originals for this session."""
-    entities = find_regex_entities(text)
+    entities = find_entities(text)
     if not entities:
         return MaskResult(masked_text=text, entities=[])
 
