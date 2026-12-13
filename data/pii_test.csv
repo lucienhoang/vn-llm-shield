@@ -64,3 +64,42 @@ PT062,Chị Đinh Thị Mai có số CCCD 034196008899 và số điện thoại 
 PT063,"Anh Hoàng Quốc Việt yêu cầu chuyển lương vào tài khoản 102030405060, liên hệ 0977889900 khi xong.","[{""type"": ""NAME"", ""text"": ""Hoàng Quốc Việt"", ""start"": 4, ""end"": 19}, {""type"": ""ACCOUNT"", ""text"": ""102030405060"", ""start"": 55, ""end"": 67}, {""type"": ""PHONE"", ""text"": ""0977889900"", ""start"": 77, ""end"": 87}]"
 PT064,Đơn hàng thương mại điện tử mã số 20261207123456 đã được bàn giao cho đơn vị vận chuyển.,[]
 PT065,Quý khách có thể tra cứu hành trình bưu gửi bằng mã vận đơn 84920193847562 trên ứng dụng.,[]
+PT066,"Sau khi đối chiếu giấy tờ gốc, bộ phận nhân sự xác nhận số CCCD 031187004521 trùng khớp với thông tin trong hồ sơ lý lịch của ứng viên.","[{""type"": ""CCCD"", ""text"": ""031187004521"", ""start"": 64, ""end"": 76}]"
+PT067,Trên bản sao căn cước công dân nộp kèm đơn xin việc có ghi số 056199007788 nhưng ảnh chụp bị mờ ở phần ngày cấp.,"[{""type"": ""CCCD"", ""text"": ""056199007788"", ""start"": 62, ""end"": 74}]"
+PT068,"Vui lòng gửi lại ảnh hai mặt thẻ căn cước, số thẻ 075203001199 phải đọc rõ để bên mình hoàn tất thủ tục đăng ký tài khoản.","[{""type"": ""CCCD"", ""text"": ""075203001199"", ""start"": 50, ""end"": 62}]"
+PT069,Chị Cao Thị Hồng Nhung khai báo CCCD 079301012345 khi đăng ký gửi xe tháng tại tòa nhà văn phòng.,"[{""type"": ""NAME"", ""text"": ""Cao Thị Hồng Nhung"", ""start"": 4, ""end"": 22}, {""type"": ""CCCD"", ""text"": ""079301012345"", ""start"": 37, ""end"": 49}]"
+PT070,Cán bộ tiếp nhận ghi nhầm hai chữ số cuối nên số CCCD của anh Thái Văn Lộc phải sửa lại thành 092088005467 trước khi nộp hồ sơ lên cấp trên.,"[{""type"": ""NAME"", ""text"": ""Thái Văn Lộc"", ""start"": 62, ""end"": 74}, {""type"": ""CCCD"", ""text"": ""092088005467"", ""start"": 94, ""end"": 106}]"
+PT071,Người bệnh xuất trình giấy tờ tùy thân số 034172009876 tại quầy tiếp nhận rồi mới được cấp phiếu khám.,"[{""type"": ""CCCD"", ""text"": ""034172009876"", ""start"": 42, ""end"": 54}]"
+PT072,"Khi làm thủ tục nhận phòng, khách chỉ cần đọc dãy số 001 076 003210 trên giấy tờ tùy thân cho lễ tân ghi vào sổ.","[{""type"": ""CCCD"", ""text"": ""001 076 003210"", ""start"": 53, ""end"": 67}]"
+PT073,Công ty sẽ hoàn tiền vào STK 5506271234567 trong vòng ba ngày làm việc kể từ khi nhận được yêu cầu.,"[{""type"": ""ACCOUNT"", ""text"": ""5506271234567"", ""start"": 29, ""end"": 42}]"
+PT074,Vui lòng thanh toán hóa đơn vào số tài khoản 0451000123456 tại Vietcombank chi nhánh Tân Bình trước ngày hai mươi.,"[{""type"": ""ACCOUNT"", ""text"": ""0451000123456"", ""start"": 45, ""end"": 58}]"
+PT075,Khoản thưởng quý bốn được chuyển về tài khoản ngân hàng 7710234567 mà nhân viên đã đăng ký với bộ phận kế toán.,"[{""type"": ""ACCOUNT"", ""text"": ""7710234567"", ""start"": 56, ""end"": 66}]"
+PT076,"Nội dung chuyển khoản: thanh toán tiền thuê nhà tháng mười hai, người nhận Trần Quốc Đạt, STK 1020304050607.","[{""type"": ""NAME"", ""text"": ""Trần Quốc Đạt"", ""start"": 75, ""end"": 88}, {""type"": ""ACCOUNT"", ""text"": ""1020304050607"", ""start"": 94, ""end"": 107}]"
+PT077,"Chuyển khoản cho Lương Thị Ánh Tuyết, số tài khoản 9704 1234 5678 9012, nội dung đóng tiền học phí kỳ hai.","[{""type"": ""NAME"", ""text"": ""Lương Thị Ánh Tuyết"", ""start"": 17, ""end"": 36}, {""type"": ""ACCOUNT"", ""text"": ""9704 1234 5678 9012"", ""start"": 51, ""end"": 70}]"
+PT078,"Mình đã gửi tiền cọc năm triệu vào tài khoản 66778899001 nhưng chưa thấy bên kia xác nhận, bạn kiểm tra giúp mình nhé.","[{""type"": ""ACCOUNT"", ""text"": ""66778899001"", ""start"": 45, ""end"": 56}]"
+PT079,Số hóa đơn điện tử 00012345 ký hiệu 1C26TAA được phát hành vào cuối tháng mười một.,[]
+PT080,Mã đơn hàng SPX2611207764AB đang được đóng gói và dự kiến giao trong hai ngày tới.,[]
+PT081,Tra cứu mã vận đơn 840219384756 trên ứng dụng của đơn vị vận chuyển để biết vị trí hiện tại của kiện hàng.,[]
+PT082,Thiết bị có số sê-ri SN20261207004512 và mã lô sản xuất 2026110301 cần được ghi vào biên bản nghiệm thu.,[]
+PT083,"Em để lại số 0868 112 345 ở quầy lễ tân, khi nào có kết quả thì bên mình gọi báo ngay nhé.","[{""type"": ""PHONE"", ""text"": ""0868 112 345"", ""start"": 13, ""end"": 25}]"
+PT084,Bạn nào cần xác nhận lịch phỏng vấn thì liên hệ trực tiếp qua số 0378.445.566 trong giờ hành chính.,"[{""type"": ""PHONE"", ""text"": ""0378.445.566"", ""start"": 65, ""end"": 77}]"
+PT085,Liên hệ bộ phận chăm sóc khách hàng qua số +84 989 776 655 nếu đơn hàng bị trễ quá ba ngày.,"[{""type"": ""PHONE"", ""text"": ""+84 989 776 655"", ""start"": 43, ""end"": 58}]"
+PT086,Số điện thoại di động đã đăng ký cho dịch vụ ngân hàng điện tử là 84903221100 theo hồ sơ hiện tại.,"[{""type"": ""PHONE"", ""text"": ""84903221100"", ""start"": 66, ""end"": 77}]"
+PT087,"Tổng đài hỗ trợ của chi nhánh Hà Nội là 024-3933-1122, làm việc từ tám giờ đến năm giờ chiều.","[{""type"": ""PHONE"", ""text"": ""024-3933-1122"", ""start"": 40, ""end"": 53}]"
+PT088,"Nếu không liên lạc được, hãy gọi 0329-887-123 hoặc nhắn tin để mình gọi lại sau.","[{""type"": ""PHONE"", ""text"": ""0329-887-123"", ""start"": 33, ""end"": 45}]"
+PT089,Cô giáo chủ nhiệm để lại số 0772 003 456 cho phụ huynh liên hệ khi có việc đột xuất.,"[{""type"": ""PHONE"", ""text"": ""0772 003 456"", ""start"": 28, ""end"": 40}]"
+PT090,"Trong email ký tên có ghi số máy cá nhân 0944556677, bạn lưu lại giúp mình.","[{""type"": ""PHONE"", ""text"": ""0944556677"", ""start"": 41, ""end"": 51}]"
+PT091,Khách hàng Tô Thị Bích Liên đăng ký dịch vụ bằng số 0911223344 và CCCD 048195003344.,"[{""type"": ""NAME"", ""text"": ""Tô Thị Bích Liên"", ""start"": 11, ""end"": 27}, {""type"": ""PHONE"", ""text"": ""0911223344"", ""start"": 52, ""end"": 62}, {""type"": ""CCCD"", ""text"": ""048195003344"", ""start"": 71, ""end"": 83}]"
+PT092,"Ông Châu Văn Thịnh chuyển khoản vào STK 3300112233445, cần gọi lại theo số 0988 121 212 để xác nhận.","[{""type"": ""NAME"", ""text"": ""Châu Văn Thịnh"", ""start"": 4, ""end"": 18}, {""type"": ""ACCOUNT"", ""text"": ""3300112233445"", ""start"": 40, ""end"": 53}, {""type"": ""PHONE"", ""text"": ""0988 121 212"", ""start"": 75, ""end"": 87}]"
+PT093,"Hồ sơ vay vốn của chị Quách Ngọc Diệp ghi CCCD 066190007712, số tài khoản nhận tiền 8800776655, điện thoại 0936.789.012.","[{""type"": ""NAME"", ""text"": ""Quách Ngọc Diệp"", ""start"": 22, ""end"": 37}, {""type"": ""CCCD"", ""text"": ""066190007712"", ""start"": 47, ""end"": 59}, {""type"": ""ACCOUNT"", ""text"": ""8800776655"", ""start"": 84, ""end"": 94}, {""type"": ""PHONE"", ""text"": ""0936.789.012"", ""start"": 107, ""end"": 119}]"
+PT094,"Anh Lâm Tiến Đạt để lại số 0355 667 788, nhờ liên hệ trước khi giao hàng.","[{""type"": ""NAME"", ""text"": ""Lâm Tiến Đạt"", ""start"": 4, ""end"": 16}, {""type"": ""PHONE"", ""text"": ""0355 667 788"", ""start"": 27, ""end"": 39}]"
+PT095,"Em Kiều Anh Thư gửi thông tin: số 0829001122, STK 4455667788 tại ngân hàng ACB.","[{""type"": ""NAME"", ""text"": ""Kiều Anh Thư"", ""start"": 3, ""end"": 15}, {""type"": ""PHONE"", ""text"": ""0829001122"", ""start"": 34, ""end"": 44}, {""type"": ""ACCOUNT"", ""text"": ""4455667788"", ""start"": 50, ""end"": 60}]"
+PT096,Chương trình khuyến mãi áp dụng từ ngày 01/12/2026 đến hết ngày 31/12/2026 cho mọi đơn hàng.,[]
+PT097,Tổng chi phí dự kiến của hạng mục này là 1.250.000.000 đồng chưa bao gồm thuế giá trị gia tăng.,[]
+PT098,"Mã bưu chính của khu vực này là 700000, bạn điền vào ô địa chỉ khi đặt hàng.",[]
+PT099,Phiên bản phần mềm 3.12.4 được phát hành lúc 14:30 ngày 5 tháng 12 năm 2026.,[]
+PT100,Phòng họp số 305 tầng 12 có sức chứa 40 người và được đặt từ 9 giờ đến 11 giờ.,[]
+PT101,Báo cáo quý bốn sẽ do phòng tài chính tổng hợp và gửi cho ban giám đốc vào cuối tuần.,[]
+PT102,Thầy Khuất Duy Hiển vừa gửi lịch giảng cho lớp bồi dưỡng cuối tuần.,"[{""type"": ""NAME"", ""text"": ""Khuất Duy Hiển"", ""start"": 5, ""end"": 19}]"
+PT103,Hôm nay Diep Thanh Binh trực ca đêm thay cho đồng nghiệp bị ốm.,"[{""type"": ""NAME"", ""text"": ""Diep Thanh Binh"", ""start"": 8, ""end"": 23}]"
+PT104,Câu hỏi này do bạn Mai Khắc Duy gửi lên diễn đàn của lớp lúc tối qua.,"[{""type"": ""NAME"", ""text"": ""Mai Khắc Duy"", ""start"": 19, ""end"": 31}]"
