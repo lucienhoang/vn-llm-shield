@@ -19,6 +19,7 @@ SURNAMES = frozenset(
     """
 nguyen tran le pham hoang huynh phan vu vo dang bui do ho ngo duong ly dinh
 trinh truong luong lam mai ha cao doan dao thai ninh quach
+vuong ta diep luu kieu trieu nghiem au
 """.split()
 )
 
@@ -45,8 +46,79 @@ STOP_AFTER = frozenset(
         "qua",
         "cho",
         "vao",
+        "gui",
+        "nop",
+        "nhan",
+        "dang",
+        "vua",
+        "xin",
+        "can",
+        "muon",
     }
 )
+
+NOT_NAME_TRIPLES = frozenset({("vuong", "quoc", "anh")})
+
+# Chức danh/vai trò (đã bỏ dấu) đứng trước họ tên. Cần >= 2 từ viết hoa liền sau.
+TITLES = frozenset(
+    {
+        ("khach", "hang"),
+        ("giang", "vien"),
+        ("ky", "su"),
+        ("ky", "su", "truong"),
+        ("truong", "phong"),
+        ("pho", "phong"),
+        ("truong", "nhom"),
+        ("truong", "bo", "phan"),
+        ("giam", "doc"),
+        ("tong", "giam", "doc"),
+        ("bac", "si"),
+        ("luat", "su"),
+        ("tien", "si"),
+        ("giao", "su"),
+        ("sinh", "vien"),
+        ("hoc", "vien"),
+        ("nhan", "vien"),
+        ("quan", "ly"),
+        ("dong", "chi"),
+        ("chuyen", "gia"),
+        ("chuyen", "gia", "tu", "van"),
+    }
+)
+# Từ đầu của cụm viết hoa cho thấy đó là tên tổ chức/đơn vị, không phải người.
+ORG_FIRST = frozenset(
+    {
+        "phong",
+        "cong",
+        "ty",
+        "so",
+        "bo",
+        "ngan",
+        "hang",
+        "truong",
+        "benh",
+        "vien",
+        "tap",
+        "doan",
+        "khoa",
+        "chi",
+        "nhanh",
+        "trung",
+        "tam",
+        "uy",
+        "ban",
+        "hoi",
+        "dai",
+        "hoc",
+        "hop",
+        "tac",
+        "xa",
+        "quan",
+        "dieu",
+    }
+)
+# Từ đứng ngay trước một cụm viết hoa cho thấy đó là tên đường/phố.
+STREET_WORDS = frozenset({"duong", "pho", "hem", "ngo", "ngach"})
 
 HONORIFICS = frozenset({"anh", "chị", "ông", "bà", "cô", "chú", "bác", "em", "thầy"})
 EN_HONORIFICS = frozenset({"mr", "mrs", "ms", "miss", "dr"})
@@ -75,6 +147,9 @@ NOT_NAME_PAIRS = frozenset(
         ("phan", "thiet"),
         ("do", "not"),
         ("do", "anything"),
+        ("vuong", "quoc"),
+        ("trieu", "tien"),
+        ("au", "chau"),
     }
 )
 
@@ -96,6 +171,9 @@ def _fold(text: str) -> str:
         base = base.lower().replace("đ", "d")
         out.append(base[:1] or ch)
     return "".join(out)
+
+
+fold = _fold
 
 
 def _is_cap(tok: str) -> bool:
@@ -151,6 +229,8 @@ def find_name_entities(text: str) -> list[PIIEntity]:
             continue
         if (folded[i], folded[i + 1]) in NOT_NAME_PAIRS:
             continue
+        if tuple(folded[i : i + 3]) in NOT_NAME_TRIPLES:
+            continue
         j = _cap_run(text, toks, i)
         if j - i >= 2:
             add(i, j)
@@ -165,6 +245,25 @@ def find_name_entities(text: str) -> list[PIIEntity]:
         if j - k >= 2:
             add(k, j)
 
+    # Luật 5: chức danh/vai trò + >= 2 từ viết hoa (kể cả tên nước ngoài).
+    for i in range(len(toks) - 2):
+        for n in (4, 3, 2):
+            if i + n >= len(toks) or tuple(folded[i : i + n]) not in TITLES:
+                continue
+            if not all(
+                _gap_ok(text, toks[k][1], toks[k + 1][0]) for k in range(i, i + n - 1)
+            ):
+                continue
+            st = i + n
+            if not _gap_ok(text, toks[st - 1][1], toks[st][0]):
+                continue
+            if not _is_cap(toks[st][2]) or folded[st] in ORG_FIRST:
+                continue
+            j = _cap_run(text, toks, st)
+            if j - st >= 2:
+                add(st, j)
+            break
+
     # Luật 4: tên không dấu kiểu "nguyen van a" (họ + văn/thị/hữu/đức + 1 từ).
     for i in range(len(toks) - 2):
         a, b, c = toks[i], toks[i + 1], toks[i + 2]
@@ -177,7 +276,26 @@ def find_name_entities(text: str) -> list[PIIEntity]:
         if folded[i + 2] in STOP_AFTER:
             continue
         if _gap_ok(text, a[1], b[0]) and _gap_ok(text, b[1], c[0]):
-            add(i, i + 3)
+            end = i + 3
+            if folded[i + 1] == "thi" and i + 3 < len(toks):
+                d = toks[i + 3]
+                if (
+                    d[2].isascii()
+                    and d[2].isalpha()
+                    and folded[i + 3] not in STOP_AFTER
+                    and _gap_ok(text, c[1], d[0])
+                ):
+                    end = i + 4
+            add(i, end)
+
+    # Bỏ cụm đứng ngay sau "đường/phố/hẻm/ngõ" (tên đường, không phải người).
+    ftext = _fold(text)
+
+    def _after_street(start: int) -> bool:
+        m = re.search(r"(\w+)\W*$", ftext[:start])
+        return bool(m) and m.group(1) in STREET_WORDS
+
+    spans = [(a, b) for a, b in spans if not _after_street(a)]
 
     # Gộp: giữ khoảng dài nhất, bỏ phần chồng nhau.
     spans.sort(key=lambda x: (-(x[1] - x[0]), x[0]))

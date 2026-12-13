@@ -15,7 +15,7 @@ The token -> original map lives only in memory, per session, and is never logged
 
 import re
 
-from app.pii_names import find_name_entities
+from app.pii_names import find_name_entities, fold
 from app.types import MaskResult, PIIEntity
 
 # The order matters when two patterns overlap: the first one wins.
@@ -23,13 +23,43 @@ from app.types import MaskResult, PIIEntity
 # a bare 12-digit number is a CCCD only when no account keyword claims it.
 PII_PATTERNS: dict[str, re.Pattern[str]] = {
     "ACCOUNT": re.compile(
-        r"(?i)(?:stk|số\s*tài\s*khoản|tài\s*khoản|account|acc)"
-        # keyword + (separators | 1-3 filler words followed by ':') + 8-16 digits
-        r"(?:[\s:.-]*|(?:\s+[^\W\d_]+){1,3}\s*:\s*)([0-9]{8,16})(?!\d)"
+        r"(?i)(?<!\w)(?:stk|số\s*tài\s*khoản|tài\s*khoản|account|acc)"
+        r"(?:[\s:.-]*"
+        # 1-3 filler words followed by ':'
+        r"|(?:\s+[^\W\d_]+){1,3}\s*:\s*"
+        # 1-3 known filler words without ':' (e.g. "tài khoản ngân hàng số 7710234567")
+        r"|(?:\s+(?:ngân\s*hàng|nhận\s*tiền|nhận\s*lương|thụ\s*hưởng|cá\s*nhân|số)){1,3}[\s:.-]*)"
+        # digits in groups ("9704 1234 5678 9012") or 8-16 digits in a row
+        r"(\d{3,4}(?: \d{3,5}){2,4}|[0-9]{8,16})(?!\d)"
     ),
-    "PHONE": re.compile(r"(?<!\d)(?:\+84[\s.-]?|0)[35789](?:[\s.-]?\d){8}(?!\d)"),
-    "CCCD": re.compile(r"(?<!\d)(?:0\d{2}[0-3]\d{2}\d{6}|\d{12})(?!\d)"),
+    # +84 / 84 / 0 prefix; not glued to letters or digits (so "VN0912345678" is not a phone)
+    "PHONE": re.compile(
+        r"(?<![A-Za-z0-9])(?:\+84[\s.-]?|84|0)[35789](?:[\s.-]?\d){8}(?!\d)"
+    ),
+    # 12 digits in a row, or in groups 3-3-6 / 3-3-3-3 / 4-4-4; not part of a code with letters or / -
+    "CCCD": re.compile(
+        r"(?<![\w/-])(?:\d{12}"
+        r"|\d{3}([ .-])\d{3}\1\d{6}"
+        r"|\d{3}([ .-])\d{3}\2\d{3}\2\d{3}"
+        r"|\d{4}([ .-])\d{4}\3\d{4})(?![\w/-])"
+    ),
 }
+
+# A 12-digit number right after these words is an order/shipping/invoice code, not a CCCD.
+_NOT_CCCD_CONTEXT = (
+    "van don",
+    "ma don",
+    "hoa don",
+    "tracking",
+    "ma giao dich",
+    "so serial",
+    "so hieu",
+    "bien lai",
+    "ma ve",
+    "ma hop dong",
+    "so quyet dinh",
+    "ma tham chieu",
+)
 
 # session_id -> {token: original value}
 _SESSION_STORE: dict[str, dict[str, str]] = {}
@@ -46,6 +76,10 @@ def find_regex_entities(text: str) -> list[PIIEntity]:
             # ACCOUNT captures only the digits (group 1); the others use the whole match.
             group = 1 if pii_type == "ACCOUNT" else 0
             start, end = match.span(group)
+            if pii_type == "CCCD" and any(
+                k in fold(text[max(0, start - 25) : start]) for k in _NOT_CCCD_CONTEXT
+            ):
+                continue
             if any(e.start < end and start < e.end for e in found):
                 continue  # overlaps something already found by a higher-priority pattern
             found.append(
