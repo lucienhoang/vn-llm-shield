@@ -1,0 +1,112 @@
+# ==============================================================================
+# NHÓM A: CÂU CÓ TÊN NGƯỜI (28 câu)
+# ==============================================================================
+
+# 1. Có xưng hô + họ tên đầy đủ
+Sáng nay anh Trần Minh Quân đã gửi báo cáo tiến độ cho phòng kỹ thuật. || NAME:Trần Minh Quân
+Nhờ chị Lê Thị Thu Hà kiểm tra lại hợp đồng thuê văn phòng giúp mình nhé. || NAME:Lê Thị Thu Hà
+Bác sĩ Phạm Hoàng Nam sẽ phụ trách ca trực cấp cứu tối nay tại bệnh viện. || NAME:Phạm Hoàng Nam
+Em vừa trao đổi với thầy Đặng Quốc Bảo về đề tài nghiên cứu khoa học. || NAME:Đặng Quốc Bảo
+
+# 2. Họ tên đầy đủ không xưng hô
+Vũ Ngọc Ánh được đề cử làm trưởng nhóm dự án triển khai phần mềm mới. || NAME:Vũ Ngọc Ánh
+Hồ sơ ứng tuyển của Đỗ Thanh Tùng đã được chuyển sang bộ phận nhân sự. || NAME:Đỗ Thanh Tùng
+Bùi Phương Thảo vừa hoàn thành xuất sắc khóa đào tạo phân tích dữ liệu. || NAME:Bùi Phương Thảo
+
+# 3. Tên không dấu (Nguyen Van A)
+Chiều qua Ngo Gia Huy có nhắn tin xin nghỉ phép hai ngày để giải quyết việc gia đình. || NAME:Ngo Gia Huy
+Ban tổ chức đã xác nhận đăng ký tham dự hội thảo của Phan Tuan Kiet. || NAME:Phan Tuan Kiet
+Vui lòng chuyển tiếp email này cho Trinh Minh Chau trước 5 giờ chiều nay. || NAME:Trinh Minh Chau
+
+# 4. Tên viết thường (nguyen van a)
+bạn doan minh triet vừa cập nhật lại mã nguồn lên nhánh chính của dự án. || NAME:doan minh triet
+tôi có hẹn gặp vuong quoc khanh ở quán cà phê gần cổng trường lúc 9 giờ. || NAME:vuong quoc khanh
+nhờ hoang thi mai linh tổng hợp danh sách khách mời giúp bộ phận sự kiện. || NAME:hoang thi mai linh
+
+# 5. Tên 1 từ sau xưng hô (tránh trùng chuỗi con xuất hiện trước trong câu)
+Hôm qua chị Lan đã bàn giao toàn bộ chìa khóa kho hàng cho bảo vệ. || NAME:Lan
+Nhờ anh Tuấn kiểm tra giúp đường truyền mạng ở tầng ba bị chập chờn. || NAME:Tuấn
+Cô Hương vừa gọi điện báo lịch họp phụ huynh vào sáng thứ Bảy tuần này. || NAME:Hương
+Chú Dũng hẹn cả nhóm đúng 7 giờ sáng mai tập trung tại cổng công viên. || NAME:Dũng
+
+# 6. Tên nằm giữa câu dài
+Sau khi rà soát kỹ lưỡng toàn bộ số liệu tài chính quý ba, kế toán trưởng Lý Minh Khôi quyết định đề xuất điều chỉnh ngân sách cho chiến dịch truyền thông sắp tới. || NAME:Lý Minh Khôi
+Trong buổi họp giao ban đầu tuần với sự tham gia của các trưởng bộ phận, kỹ sư trưởng Tạ Quang Vinh đã trình bày phương án tối ưu hóa hệ thống máy chủ. || NAME:Tạ Quang Vinh
+
+# 7. Tên nước ngoài
+Chuyên gia tư vấn Michael Anderson sẽ có buổi chia sẻ kinh nghiệm vào thứ Năm. || NAME:Michael Anderson
+Đội ngũ kỹ thuật đang phối hợp chặt chẽ với Sophia Martinez để hoàn thiện giao diện. || NAME:Sophia Martinez
+Anh Kenji Takahashi phụ trách kiểm thử chất lượng sản phẩm cho thị trường Nhật Bản. || NAME:Kenji Takahashi
+
+# 8. Viết HOA toàn bộ
+NGUYỄN ĐỨC THẮNG ĐÃ XÁC NHẬN THAM GIA KHÓA HUẤN LUYỆN AN TOÀN LAO ĐỘNG. || NAME:NGUYỄN ĐỨC THẮNG
+ĐỀ NGHỊ ĐỒNG CHÍ LÊ HOÀNG PHÚC HOÀN THÀNH BIÊN BẢN BÀN GIAO TRƯỚC NGÀY MAI. || NAME:LÊ HOÀNG PHÚC
+HỒ SƠ BẢO HIỂM CỦA TRẦN THỊ KIM NGÂN ĐANG CHỜ PHÊ DUYỆT TẠI PHÒNG HÀNH CHÍNH. || NAME:TRẦN THỊ KIM NGÂN
+
+# 9. Họ ít gặp (Âu, Tôn, Mạc, Lục, Khổng)
+Giảng viên Âu Dương Phong sẽ hướng dẫn thực hành môn cấu trúc dữ liệu chiều nay. || NAME:Âu Dương Phong
+Chị Tôn Nữ Quỳnh Trâm vừa nhận quyết định bổ nhiệm phó giám đốc chi nhánh. || NAME:Tôn Nữ Quỳnh Trâm
+Anh Mạc Đăng Khoa là người trực tiếp thiết kế kiến trúc hệ thống lưu trữ này. || NAME:Mạc Đăng Khoa
+
+# ==============================================================================
+# NHÓM B: CÂU TRÔNG GIỐNG TÊN NHƯNG KHÔNG PHẢI PII (22 câu)
+# ==============================================================================
+
+# 1. Địa danh
+Cuối tuần này gia đình mình dự định đi du lịch nghỉ dưỡng ở Đà Lạt.
+Chuyến tàu thống nhất khởi hành từ ga Hà Nội vào lúc 19 giờ 30 phút.
+Mùa thu ở thành phố Huế thường có những cơn mưa rào bất chợt vào buổi chiều.
+Khu công nghiệp tại Bình Dương đang thu hút rất nhiều vốn đầu tư nước ngoài.
+Bãi biển Nha Trang mùa này nước trong xanh và thời tiết rất thuận lợi.
+Đặc sản bánh đậu xanh Hải Dương luôn là món quà được nhiều du khách lựa chọn.
+
+# 2. Tên đường / địa chỉ
+Văn phòng mới của công ty nằm trên đường Lê Văn Việt thuộc thành phố Thủ Đức.
+Sáng nay tuyến đường Nguyễn Thị Minh Khai bị kẹt xe kéo dài do trời mưa lớn.
+Chi nhánh ngân hàng đặt tại số 120 đường Trần Hưng Đạo rất thuận tiện giao dịch.
+Quán phở gia truyền ở góc ngã tư đường Lý Thường Kiệt lúc nào cũng đông khách.
+Tòa nhà văn phòng nằm ngay mặt tiền đường Võ Văn Kiệt hướng ra bờ sông.
+
+# 3. Công ty / thương hiệu / tổ chức
+Samsung Vina vừa chính thức ra mắt dòng điện thoại gập thế hệ mới tại Việt Nam.
+Tập đoàn Viettel công bố mở rộng vùng phủ sóng 5G tại các tỉnh miền Trung.
+Ngân hàng Techcombank triển khai gói tín dụng ưu đãi dành cho doanh nghiệp nhỏ.
+Hệ thống siêu thị VinMart thay đổi nhận diện thương hiệu trên toàn quốc.
+Hãng hàng không Vietnam Airlines tăng cường thêm nhiều chuyến bay dịp lễ.
+Công ty Cổ phần Sữa Việt Nam Vinamilk đạt doanh thu tăng trưởng ấn tượng.
+
+# 4. Tiêu đề chữ hoa / thuật ngữ viết hoa
+BÁO CÁO TỔNG KẾT CÔNG TÁC ĐÀO TẠO NĂM HỌC 2026
+KẾ HOẠCH TRIỂN KHAI DỰ ÁN CHUYỂN ĐỔI SỐ TOÀN DIỆN QUÝ IV
+BIÊN BẢN HỌP HỘI ĐỒNG QUẢN TRỊ VỀ VIỆC PHÊ DUYỆT NGÂN SÁCH
+THÔNG BÁO NGHỈ LỄ QUỐC KHÁNH VÀ LỊCH TRỰC BẢO VỆ CƠ QUAN
+QUY ĐỊNH VỀ AN TOÀN BẢO MẬT THÔNG TIN NỘI BỘ DOANH NGHIỆP
+
+# ==============================================================================
+# NHÓM C: SĐT, CCCD, SỐ TÀI KHOẢN & SỐ DÀI KHÔNG PHẢI PII (15 câu)
+# ==============================================================================
+
+# 1. Số điện thoại đa dạng định dạng (9-12 chữ số)
+Khách hàng để lại số liên hệ 0912345678 để nhận thông báo khi có hàng về. || PHONE:0912345678
+Vui lòng gọi vào đường dây nóng 0987 654 321 nếu cần hỗ trợ kỹ thuật khẩn cấp. || PHONE:0987 654 321
+Số điện thoại mới của phòng kinh doanh là 0905.112.233 nhé mọi người. || PHONE:0905.112.233
+Bạn có thể nhắn tin qua Zalo theo số +84 918 223 344 để mình gửi báo giá. || PHONE:+84 918 223 344
+Số máy bàn của văn phòng đại diện tại miền Nam là 028-3822-9988. || PHONE:028-3822-9988
+
+# 2. Căn cước công dân (đúng 12 chữ số)
+Số CCCD của ứng viên được ghi trên phiếu đăng ký là 079095001234. || CCCD:079095001234
+Nhờ anh đối chiếu giúp số căn cước 001 098 012 345 trên hợp đồng lao động. || CCCD:001 098 012 345
+Thông tin định danh cá nhân gắn với mã số 0482.0100.5678 đã được xác thực. || CCCD:0482.0100.5678
+
+# 3. Số tài khoản ngân hàng (8-19 chữ số)
+Quý khách vui lòng chuyển khoản thanh toán vào số tài khoản 19034567891011 tại ngân hàng. || ACCOUNT:19034567891011
+Tiền hoàn cọc sẽ được gửi về tài khoản ngân hàng số 0071 0009 87654 trong hôm nay. || ACCOUNT:0071 0009 87654
+
+# 4. Kết hợp nhiều loại PII trong cùng một câu (đúng thứ tự xuất hiện)
+Chiều nay ông Nguyễn Văn Hùng gọi cho tôi qua số 0987654321 để xác nhận giao dịch. || NAME:Nguyễn Văn Hùng ; PHONE:0987654321
+Chị Đinh Thị Mai có số CCCD 034196008899 và số điện thoại 0934-556-677. || NAME:Đinh Thị Mai ; CCCD:034196008899 ; PHONE:0934-556-677
+Anh Hoàng Quốc Việt yêu cầu chuyển lương vào tài khoản 102030405060, liên hệ 0977889900 khi xong. || NAME:Hoàng Quốc Việt ; ACCOUNT:102030405060 ; PHONE:0977889900
+
+# 5. Số dài nhưng KHÔNG phải PII (mã đơn hàng, mã vận đơn, mã thiết bị)
+Đơn hàng thương mại điện tử mã số 20261207123456 đã được bàn giao cho đơn vị vận chuyển.
+Quý khách có thể tra cứu hành trình bưu gửi bằng mã vận đơn 84920193847562 trên ứng dụng.
