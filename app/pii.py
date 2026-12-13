@@ -36,11 +36,11 @@ PII_PATTERNS: dict[str, re.Pattern[str]] = {
     "PHONE": re.compile(
         r"(?<![A-Za-z0-9])(?:\+84[\s.-]?|84|0)[35789](?:[\s.-]?\d){8}(?!\d)"
     ),
-    # 12 digits in a row, or in groups 3-3-6 / 3-3-3-3 / 4-4-4; not part of a code with letters or / -
+    # 12 digits in a row, or in groups 3-3-6 / 3-3-3-3 (space or '-', not '.', so IPs are excluded) / 4-4-4; not part of a code with letters or / -
     "CCCD": re.compile(
         r"(?<![\w/-])(?:\d{12}"
         r"|\d{3}([ .-])\d{3}\1\d{6}"
-        r"|\d{3}([ .-])\d{3}\2\d{3}\2\d{3}"
+        r"|\d{3}([ -])\d{3}\2\d{3}\2\d{3}"
         r"|\d{4}([ .-])\d{4}\3\d{4})(?![\w/-])"
     ),
 }

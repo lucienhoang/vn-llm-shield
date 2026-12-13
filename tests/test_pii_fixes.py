@@ -41,6 +41,9 @@ CASES = [
     ("Số căn cước 001 098 012 345 trên hợp đồng.", [("CCCD", "001 098 012 345")]),
     ("Mã số 0482.0100.5678 đã được xác thực.", [("CCCD", "0482.0100.5678")]),
     ("Đọc dãy số 001 076 003210 trên giấy tờ.", [("CCCD", "001 076 003210")]),
+    ("Số căn cước 001-098-012-345 trên hợp đồng.", [("CCCD", "001-098-012-345")]),
+    # địa chỉ IP gồm 12 chữ số chia nhóm 3-3-3-3 bằng dấu chấm: không phải CCCD
+    ("Địa chỉ IP máy chủ là 192.168.100.254.", []),
     # mã chữ-số và mã vận đơn không phải CCCD/SĐT
     ("Số lô sản xuất LOT123456789012 không đạt.", []),
     ("Mã xác thực UUID 550e8400-e29b-41d4-a716-446655440000.", []),
