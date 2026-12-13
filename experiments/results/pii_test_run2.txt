@@ -1,2 +1,35 @@
-﻿File: data\pii_test.csv  (65 c�u)
+File: data\pii_test.csv  (104 câu)
 
+Loại     gold |  P(ex) R(ex) |  P(ov) R(ov)
+NAME       43 |  100.0  86.0 |  100.0  86.0
+PHONE      21 |  100.0  90.5 |  100.0  90.5
+CCCD       13 |  100.0 100.0 |  100.0 100.0
+ACCOUNT    12 |  100.0 100.0 |  100.0 100.0
+
+ex = khớp đúng vị trí; ov = chỉ cần chồng nhau. P/R theo %, '-' = chia cho 0.
+
+Sai (khớp đúng vị trí):
+- id=PT011 NAME
+    bạn doan minh triet vừa cập nhật lại mã nguồn lên nhánh chính của dự án.
+    thừa=[] sót=[('NAME', 4, 19)]
+- id=PT012 NAME
+    tôi có hẹn gặp vuong quoc khanh ở quán cà phê gần cổng trường lúc 9 giờ.
+    thừa=[] sót=[('NAME', 15, 31)]
+- id=PT021 NAME
+    Đội ngũ kỹ thuật đang phối hợp chặt chẽ với Sophia Martinez để hoàn thiện giao diện.
+    thừa=[] sót=[('NAME', 44, 59)]
+- id=PT023 NAME
+    NGUYỄN ĐỨC THẮNG ĐÃ XÁC NHẬN THAM GIA KHÓA HUẤN LUYỆN AN TOÀN LAO ĐỘNG.
+    thừa=[] sót=[('NAME', 0, 16)]
+- id=PT024 NAME
+    ĐỀ NGHỊ ĐỒNG CHÍ LÊ HOÀNG PHÚC HOÀN THÀNH BIÊN BẢN BÀN GIAO TRƯỚC NGÀY MAI.
+    thừa=[] sót=[('NAME', 17, 30)]
+- id=PT025 NAME
+    HỒ SƠ BẢO HIỂM CỦA TRẦN THỊ KIM NGÂN ĐANG CHỜ PHÊ DUYỆT TẠI PHÒNG HÀNH CHÍNH.
+    thừa=[] sót=[('NAME', 19, 36)]
+- id=PT055 PHONE
+    Số máy bàn của văn phòng đại diện tại miền Nam là 028-3822-9988.
+    thừa=[] sót=[('PHONE', 50, 63)]
+- id=PT087 PHONE
+    Tổng đài hỗ trợ của chi nhánh Hà Nội là 024-3933-1122, làm việc từ tám giờ đến năm giờ chiều.
+    thừa=[] sót=[('PHONE', 40, 53)]
