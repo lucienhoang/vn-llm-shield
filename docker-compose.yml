@@ -1,0 +1,46 @@
+# Chạy:  docker compose up --build
+# Cần: Ollama đang chạy trên MÁY THẬT (ollama pull qwen2.5:3b), và file .env có LOG_ENCRYPTION_KEY.
+# API:  http://localhost:8000/docs      UI:  http://localhost:8501
+
+x-app: &app
+  build: .
+  extra_hosts:
+    - "host.docker.internal:host-gateway"   # cần trên Linux; Docker Desktop đã có sẵn
+  volumes:
+    - ./logs:/app/logs
+  restart: "no"
+
+x-env: &env
+  LLM_BACKEND: ollama
+  # Trong container, localhost là chính container, nên phải trỏ ra máy thật.
+  # Dùng biến riêng OLLAMA_HOST_DOCKER để không đè lên OLLAMA_HOST (dùng khi chạy trực tiếp).
+  OLLAMA_HOST: ${OLLAMA_HOST_DOCKER:-http://host.docker.internal:11434}
+  OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:3b}
+  LOG_ENCRYPTION_KEY: ${LOG_ENCRYPTION_KEY:?Thiếu LOG_ENCRYPTION_KEY trong file .env (xem .env.example)}
+
+services:
+  api:
+    <<: *app
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "8000:8000"
+    environment:
+      <<: *env
+      # Mỗi dịch vụ một file log: hai tiến trình cùng ghi một file sẽ làm sai số thứ tự bản ghi (AAD).
+      LOG_PATH: /app/logs/api.log.enc
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  ui:
+    <<: *app
+    command: ["streamlit", "run", "ui/app.py", "--server.address=0.0.0.0", "--server.port=8501",
+              "--server.headless=true", "--browser.gatherUsageStats=false"]
+    ports:
+      - "8501:8501"
+    environment:
+      <<: *env
+      LOG_PATH: /app/logs/ui.log.enc

@@ -2,6 +2,10 @@
 
 import json
 
+from dotenv import load_dotenv
+
+load_dotenv()  # đọc LOG_ENCRYPTION_KEY từ .env
+
 from app import crypto_log
 
 path = crypto_log.log_path()
