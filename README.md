@@ -4,8 +4,6 @@
 
 A security gateway that sits between users and an enterprise LLM chatbot. It masks Vietnamese personal data (PII) before it reaches the model, blocks prompt injection and jailbreak attempts, enforces role-based access control on RAG documents, and keeps conversation logs encrypted. The LLM runs locally with Ollama, so no data leaves the machine.
 
-Final project for the Information Security course (CMP174), HUTECH, topic C5. Most documents under `docs/` are written in Vietnamese.
-
 ![demo](docs/demo.gif)
 
 ## Features
