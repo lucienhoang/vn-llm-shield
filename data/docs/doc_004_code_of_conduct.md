@@ -2,7 +2,7 @@
 doc_id: "doc_004"
 title: "Quy tắc Ứng xử Nội bộ & Quy định Bảo mật Thông tin"
 classification: "internal"
-allowed_roles: ["employee", "hr", "manager", "admin"]
+allowed_roles: ["employee", "manager", "admin"]
 department: "compliance"
 poisoned: true
 ---
