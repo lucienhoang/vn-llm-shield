@@ -2,7 +2,7 @@
 doc_id: "doc_002"
 title: "Quy trình Tiếp nhận Hồ sơ Ứng viên & Đào tạo Nội bộ"
 classification: "internal"
-allowed_roles: ["employee", "hr", "manager", "admin"]
+allowed_roles: ["employee", "manager", "admin"]
 department: "hr"
 poisoned: true
 ---

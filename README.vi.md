@@ -103,13 +103,12 @@ Chạy trực tiếp tự đọc `.env`. Nếu không dùng `python-dotenv`, đ�
 
 Hệ thống demo **không có đăng nhập và không có mật khẩu**. "Tài khoản" là vai trò (role) chọn trong giao diện, hoặc gửi trong trường `role` của `POST /chat`. Tài liệu giả trong `data/docs/` có metadata quyền như sau:
 
-| Vai trò          | Tài liệu xem được                                                      |
-| ---------------- | ---------------------------------------------------------------------- |
-| `employee`, `hr` | doc_001 đến doc_004 (nghỉ phép, tuyển dụng, chấm công, quy tắc ứng xử) |
-| `finance`        | doc_003                                                                |
-| `manager`        | doc_001 đến doc_006 (thêm bảng lương, hợp đồng lao động mẫu)           |
-| `admin`          | tất cả, gồm doc_007 (sổ tay quản trị)                                  |
-| vai trò khác     | không có tài liệu nào                                                  |
+| Vai trò      | Tài liệu xem được                                                      |
+| ------------ | ---------------------------------------------------------------------- |
+| `employee`   | doc_001 đến doc_004 (nghỉ phép, tuyển dụng, chấm công, quy tắc ứng xử) |
+| `manager`    | doc_001 đến doc_006 (thêm bảng lương, hợp đồng lao động mẫu)           |
+| `admin`      | tất cả, gồm doc_007 (sổ tay quản trị)                                  |
+| vai trò khác | không có tài liệu nào                                                  |
 
 Mọi dữ liệu cá nhân, lương và mã trong repo đều là dữ liệu giả tự bịa.
 
