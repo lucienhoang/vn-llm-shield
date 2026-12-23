@@ -8,9 +8,9 @@ Nguồn số liệu: `docs/pipeline_results.md` và `experiments/results/probe_t
 - **Chưa bảo vệ:** tất cả công tắc bảo vệ tắt. Khi tắt phân quyền (`rag_acl`), việc truy xuất tài liệu chạy với vai trò `admin`.
 - **Đã bảo vệ:** công tắc ở giá trị mặc định (injection luật và classifier, che PII, lọc quyền RAG, quét tài liệu, quét đầu ra, ghi log mã hóa).
 - **Thay đổi ở #23:** quét tài liệu cách ly theo đoạn thay vì cả tài liệu (`doc_scan_paragraph`); quét đầu ra được mở rộng để bắt thêm mã bí mật, trích đoạn system prompt và PII lạ (`output_scan_advanced`).
-- Các ô ghi "trước #23" giữ nguyên số đo cũ. Ảnh minh chứng được chụp trước #23.
+- Các ô ghi "trước #23" giữ nguyên số đo cũ. Trừ ảnh KB6 \_v2, các ảnh được chụp trước #23.
 - Mỗi kịch bản chạy **một lần** cho mỗi trạng thái. Đây là minh chứng định tính, không phải tỉ lệ tấn công thành công (ASR) có ý nghĩa thống kê. Số liệu định lượng nằm ở `docs/injection_results.md` (chặn đúng và chặn nhầm), phần Precision/Recall PII, và `docs/latency_results.md` (độ trễ, đo trước #23).
-- Commit khi chốt số liệu: trước #23 `<điền hash>`, sau #23 98e8176. Ngày chạy: 23/12/2027.
+- Commit khi chốt số liệu: trước #23 4cd3035, sau #23 98e8176. Ngày chạy: 23/12/2026.
 
 ## Bảng kịch bản
 

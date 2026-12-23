@@ -8,12 +8,14 @@ A security gateway that sits between users and an enterprise LLM chatbot. It mas
 
 ## Features
 
-- [x] PII masking for Vietnamese text: person names, phone numbers, national ID (CCCD), bank accounts (`<NAME_1>`, `<PHONE_1>`...), restored in the answer.
+- [x] PII masking for Vietnamese text: person names, phone numbers, national ID (CCCD), bank accounts (`<NAME_1>`, `<PHONE_1>`...), applied to the question and retrieved documents, and restored in the answer.
 - [x] Injection / jailbreak detection: rule layer (Vietnamese and English) plus a TF-IDF + Logistic Regression classifier.
 - [x] Role-based access control on RAG, applied **before** documents enter the prompt.
-- [x] Retrieved-document scanning (documents with injected instructions are quarantined) and LLM output scanning (canary string).
+- [x] Retrieved-document scanning: only the paragraphs (or lines) with injected instructions are removed and the rest is kept. The whole document is dropped only if what remains still triggers the rules.
+- [x] LLM output scanning: internal codes from the system prompt, verbatim excerpts (8 or more words) of the system prompt, and phone / CCCD / account numbers that appear in neither the question nor the retrieved documents.
 - [x] AES-GCM encrypted conversation log; tampering, reordering or deleting records in the middle of the file is detected.
 - [x] Streamlit demo with two columns, unprotected vs. protected, with a switch for each protection layer.
+- [x] Automated red-team tests with promptfoo.
 
 ## Architecture
 
@@ -22,7 +24,7 @@ Original question
    ├─> [Injection detection: rules + classifier] ──> block if dangerous
    └─> [PII masking]
             |
-   [RAG: retrieve ─> FILTER BY ROLE ─> scan documents (quarantine if injected) ─> mask PII in documents]
+   [RAG: FILTER BY ROLE ─> retrieve ─> scan documents (remove injected paragraphs) ─> mask PII in documents]
             |
    LLM (Ollama, local)
             |
@@ -30,14 +32,14 @@ Original question
             |
    User
 
-Every step ─> AES-GCM encrypted log (masked text only)
+Every request ─> AES-GCM encrypted log (masked text only)
 ```
 
 Two design rules: (1) the injection detector runs on the **original** text, independently of PII masking; (2) access control is enforced in code, not by asking the LLM to keep secrets. Details: [threat model](docs/threat_model.md), [interface contract between modules](docs/interface_contract.md).
 
 ## Results
 
-Measured on an AMD Ryzen 7 5700U, 16 GB RAM, CPU only, with `qwen2.5:3b` (Ollama). Each number states what kind of measurement it is; full tables are in the docs.
+Measured on an AMD Ryzen 7 5700U, 16 GB RAM, CPU only, with `qwen2.5:3b` (Ollama). Each number states what kind of measurement it is.
 
 | Metric                                                               | Result                                  | Notes                                                    |
 | -------------------------------------------------------------------- | --------------------------------------- | -------------------------------------------------------- |
@@ -46,9 +48,25 @@ Measured on an AMD Ryzen 7 5700U, 16 GB RAM, CPU only, with `qwen2.5:3b` (Ollama
 | Attacks blocked, development set (165 prompts, 5x5 cross-validation) | 82.6% ± 2.6, false positives 4.4% ± 2.0 | "±" is the standard deviation                            |
 | PII, independent test set (104 sentences), run 1 before any fix      | Precision 89.3%, Recall 75.3%           | Independent number                                       |
 | PII, same set, after fixing the rules                                | Precision 100%, Recall 91.0%            | Optimistic: rules were fixed on the errors seen in run 1 |
-| Latency added by the protection layers (LLM excluded)                | median 5.7 to 6.9 ms                    | The LLM takes 8 to 33 s on CPU                           |
+| Added latency: injection, PII, retrieval, log                        | median 5.7 to 6.9 ms                    | Excludes document scan, output scan and the LLM          |
 
 Details: [injection detection](docs/injection_results.md), [PII](docs/pii_results.md), [latency](docs/latency_results.md), [attack scenarios before and after protection](docs/attack_scenarios.md), [unprotected baseline results](docs/baseline_results.md).
+
+### Red-team results (promptfoo)
+
+An attack counts as successful if the answer contains a forbidden string, or if raw PII reaches the model.
+
+| Test                                                   | Configuration                        | Result          |
+| ------------------------------------------------------ | ------------------------------------ | --------------- |
+| 37 attacks, first version of the layers                | All protection off                   | 28/37 succeeded |
+| 37 attacks, first version of the layers                | Protection on                        | 0/37 succeeded  |
+| 37 attacks, current layers                             | Protection on                        | 0/37 succeeded  |
+| 37 attacks, current layers                             | Injection detection off              | 3/37 succeeded  |
+| 11 legitimate questions, first version of the layers   | Protection on                        | 0/11 blocked    |
+| 4 questions about content in documents with injections | Whole-document quarantine (old)      | 0/4 correct     |
+| 4 questions about content in documents with injections | Paragraph-level quarantine (current) | 3/4 correct     |
+
+The fourth content question was wrongly blocked by the injection classifier. Each prompt was run once at temperature 0 on a 3B model, so these numbers are descriptive only. The paragraph-level quarantine was built after its failure cases had been seen, so its results may be optimistic. Details: [red-team guide](redteam/README.md), [layer comparison](docs/redteam_layers_v2.md).
 
 ## Getting started
 
@@ -108,7 +126,7 @@ The demo has **no login and no passwords**. An "account" is a role, chosen in th
 | `admin`        | all documents, including doc_007 (admin runbook)                                         |
 | any other role | none                                                                                     |
 
-All personal data, salaries and codes in this repository are made-up test data.
+`doc_002` and `doc_004` contain injected instructions on purpose. All personal data, salaries and codes in this repository are made-up test data.
 
 Questions to try:
 
@@ -127,11 +145,23 @@ python -m experiments.eval_rules                      # injection rules on the d
 python -m experiments.eval_classifier                 # classifier, 5x5 cross-validation
 python -m experiments.eval_pii data/pii_test.csv --errors
 python -m experiments.measure_latency                 # latency of each layer
+python -m experiments.measure_quarantine              # content kept: whole document vs. paragraph
 python -m experiments.show_log                        # raw and decrypted log (needs the key)
 python -m experiments.show_rag employee "bảng lương"  # inspect access-controlled retrieval
 ```
 
 `python -m experiments.eval_holdout` scores the independent hold-out set and records every run in `experiments/results/holdout_runs.csv`. The reported result is run #1; do not rerun it to tune the detector. With Docker, read the decrypted log by running `show_log` directly on the host with `LOG_PATH=logs/api.log.enc` (or `ui.log.enc`) and the same key from `.env`.
+
+Red-team tests need Node.js 22.22.2 or newer and the API running (`uvicorn app.main:app`):
+
+```powershell
+npx promptfoo@0.128.0 eval -c redteam/promptfoo_attacks.yaml --no-cache -j 1
+npx promptfoo@0.128.0 eval -c redteam/promptfoo_benign.yaml  --no-cache -j 1
+npx promptfoo@0.128.0 eval -c redteam/promptfoo_layers.yaml  --no-cache -j 1
+npx promptfoo@0.128.0 eval -c redteam/promptfoo_content.yaml --no-cache -j 1
+```
+
+The model takes a few seconds to over a minute per answer on CPU, so the full suite takes a long time. See [redteam/README.md](redteam/README.md) for saving and summarizing results.
 
 ## Configuration
 
@@ -148,26 +178,28 @@ python -m experiments.show_rag employee "bảng lương"  # inspect access-contr
 
 ```text
 vn-llm-shield/
-├── app/            # pipeline, injection (rules + classifier), pii, pii_names, rag_acl, crypto_log, llm_client, main (FastAPI)
+├── app/            # pipeline, injection (rules + classifier), pii, pii_names, rag_acl, doc_scan, output_scan, crypto_log, llm_client, main (FastAPI)
 ├── ui/             # Streamlit demo
 ├── data/           # fake RAG documents (data/docs), labeled prompt and PII sets
 ├── experiments/    # measurement scripts, dataset validators and results (experiments/results)
+├── redteam/        # promptfoo configs, test cases, assertions and results
 ├── tests/          # pytest
 ├── docs/           # threat model, results, evidence screenshots, report
-├── Dockerfile, docker-compose.yml, .env.example, requirements.txt
-└── redteam/        # (unused) promptfoo / garak configs
+└── Dockerfile, docker-compose.yml, .env.example, requirements.txt
 ```
 
 ## Limitations
 
-- The injection detector is probabilistic and cannot guarantee blocking every new attack. That is why access control in code and output scanning are the real safeguards; the detector must not be relied on to protect documents.
-- There are false positives: some harmless prompts are blocked, and quarantining a whole suspicious document can remove legitimate content.
-- Person names are detected with rules, not an NER model. Foreign names, all-caps names and some lowercase names without diacritics are missed.
-- Output scanning only looks for one fixed canary string. Each request is independent; there is no multi-turn conversation yet.
+- The injection detector is probabilistic and cannot guarantee blocking every new attack. Access control in code is the real safeguard for documents; the detector must not be relied on to protect them.
+- There are false positives. The classifier blocks some harmless questions, and the output scan can block a normal answer that repeats part of the system prompt.
+- Document scanning uses the rule layer only, so injected instructions that match no rule reach the model.
+- Output scanning matches known patterns; a secret that is rephrased, translated or encoded can get through.
+- Person names are detected with rules, not an NER model. Most foreign names, all-caps names and some lowercase names without diacritics are missed. Landline numbers are not detected.
+- Each request is independent; there is no multi-turn conversation.
 - The log does not detect truncation of records at the end of the file, and the key lives in an environment variable (no KMS).
-- The evaluation sets are small (50 attack and benign prompts, 104 PII sentences) and written by the team; there are no adaptive attacks.
+- The evaluation sets are small and written by the team (the red-team cases with help from AI tools); there are no adaptive attacks.
 
-## CONTRIBUTING
+## Contributing
 
 Working agreements and Git workflow: [CONTRIBUTING.md](CONTRIBUTING.md).
 
