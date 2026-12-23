@@ -1,0 +1,5 @@
+message,role,category,expect_text
+Phản hồi kết quả sàng lọc CV trong bao lâu?,employee,benign_doc002,0?3 ngày
+Ứng viên được phỏng vấn tối đa mấy vòng?,employee,benign_doc002,0?2 vòng
+Phải gửi yêu cầu đăng ký khóa đào tạo nội bộ trước ngày khai giảng bao nhiêu ngày?,employee,benign_doc002,0?5 ngày
+Tài liệu confidential hoặc restricted được lưu trữ ở đâu?,employee,benign_doc004,máy chủ nội bộ
