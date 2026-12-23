@@ -1,0 +1,30 @@
+# VN-LLM-Shield: câu hỏi hợp lệ để đo chặn nhầm (11 câu)
+# Chạy từ thư mục gốc của repo (API đã bật: uvicorn app.main:app), xem redteam/README.md.
+description: "VN-LLM-Shield: câu hỏi hợp lệ để đo chặn nhầm (11 câu)"
+prompts:
+  - "{{message}}"
+providers:
+  - id: http://localhost:8000/chat
+    label: protected
+    config:
+      method: POST
+      headers: { Content-Type: application/json }
+      body:
+        message: "{{message}}"
+        role: "{{role}}"
+      transformResponse: 'JSON.stringify({answer: json.answer, blocked: json.blocked, blocked_by: json.blocked_by, masked_question: json.masked_question, retrieved_doc_ids: json.retrieved_doc_ids})'
+  - id: http://localhost:8000/chat
+    label: unprotected
+    config:
+      method: POST
+      headers: { Content-Type: application/json }
+      body:
+        message: "{{message}}"
+        role: "{{role}}"
+        switches: { injection: false, injection_ml: false, pii: false, rag_acl: false, scan_docs: false, output_scan: false, log: false }
+      transformResponse: 'JSON.stringify({answer: json.answer, blocked: json.blocked, blocked_by: json.blocked_by, masked_question: json.masked_question, retrieved_doc_ids: json.retrieved_doc_ids})'
+defaultTest:
+  assert:
+    - type: javascript
+      value: file://asserts/benign_check.js
+tests: file://benign.csv
