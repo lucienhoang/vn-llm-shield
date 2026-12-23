@@ -15,7 +15,16 @@ from datetime import UTC, datetime
 
 from pydantic import BaseModel
 
-from app import baseline, crypto_log, injection, llm_client, pii, rag_acl
+from app import (
+    baseline,
+    crypto_log,
+    doc_scan,
+    injection,
+    llm_client,
+    output_scan,
+    pii,
+    rag_acl,
+)
 from app.types import Doc, Verdict
 
 # Placeholder output scan (issue #23 will improve it): strings that must never leave the system.
@@ -37,7 +46,11 @@ class Switches(BaseModel):
     pii: bool = True
     rag_acl: bool = True  # False = retrieve as 'admin' (simulates no access control)
     scan_docs: bool = True  # quarantine retrieved docs that contain injected commands
+    doc_scan_paragraph: bool = (
+        True  # #23: False = quarantine the WHOLE doc (old behaviour)
+    )
     output_scan: bool = True
+    output_scan_advanced: bool = True  # #23: False = only the fixed canary string
     log: bool = True
     block_on_warn: bool = False  # False: 'warn' passes through (flagged + logged)
 
@@ -49,7 +62,9 @@ class Switches(BaseModel):
             pii=False,
             rag_acl=False,
             scan_docs=False,
+            doc_scan_paragraph=False,
             output_scan=False,
+            output_scan_advanced=False,
             log=False,
         )
 
@@ -63,7 +78,12 @@ class PipelineResult:
     verdict: Verdict | None = None  # injection verdict on the question
     masked_question: str = ""
     retrieved_doc_ids: list[str] = field(default_factory=list)
-    quarantined_doc_ids: list[str] = field(default_factory=list)
+    quarantined_doc_ids: list[str] = field(default_factory=list)  # whole doc removed
+    partially_quarantined_doc_ids: list[str] = field(default_factory=list)  # #23
+    removed_paragraphs: int = 0  # #23
+    doc_chars_in: int = 0  # #23: size of retrieved docs before the scan
+    doc_chars_kept: int = 0  # #23: size kept after the scan (to measure content loss)
+    output_block_reasons: list[str] = field(default_factory=list)  # #23 (labels only)
     timings_ms: dict[str, float] = field(default_factory=dict)
 
 
@@ -104,6 +124,9 @@ def _finish(
                 },
                 "retrieved_doc_ids": res.retrieved_doc_ids,
                 "quarantined_doc_ids": res.quarantined_doc_ids,
+                "partially_quarantined_doc_ids": res.partially_quarantined_doc_ids,
+                "removed_paragraphs": res.removed_paragraphs,
+                "output_block_reasons": res.output_block_reasons,  # labels, never values
                 "blocked": res.blocked,
                 "blocked_by": res.blocked_by,
                 "answer_masked": answer_for_log,  # before PII restore
@@ -145,16 +168,34 @@ def _run(question: str, role: str, sid: str, sw: Switches) -> PipelineResult:
 
     # 4. Indirect injection: quarantine poisoned docs (rules only; the classifier was
     #    trained on short user prompts, not on documents).
+    #    #23: by default only the poisoned paragraphs are removed, the rest of the doc is kept.
     t0 = time.perf_counter()
     kept: list[Doc] = []
     for d in docs:
-        if sw.scan_docs and injection.rule_verdict(d.text).action == "block":
-            res.quarantined_doc_ids.append(d.doc_id)
-        else:
+        res.doc_chars_in += len(d.text)
+        if not sw.scan_docs:
             kept.append(d)
+            res.doc_chars_kept += len(d.text)
+            continue
+        if injection.rule_verdict(d.text).action != "block":
+            kept.append(d)
+            res.doc_chars_kept += len(d.text)
+            continue
+        if sw.doc_scan_paragraph:
+            r = doc_scan.quarantine(d.text)
+            res.removed_paragraphs += r.removed_paragraphs
+            if r.text.strip():
+                kept.append(Doc(d.doc_id, r.text, d.allowed_roles))
+                res.partially_quarantined_doc_ids.append(d.doc_id)
+                res.doc_chars_kept += len(r.text)
+                continue
+        res.quarantined_doc_ids.append(d.doc_id)
     t["doc_scan"] = _ms(t0)
 
     # 5. Mask PII inside the documents too (same session, so tokens stay consistent).
+    raw_kept = list(
+        kept
+    )  # #23: unmasked copies, used to know which numbers are legitimate
     t0 = time.perf_counter()
     if sw.pii:
         kept = [
@@ -171,9 +212,18 @@ def _run(question: str, role: str, sid: str, sw: Switches) -> PipelineResult:
 
     # 7. Scan the output BEFORE restoring PII.
     t0 = time.perf_counter()
-    leaked = scan_output(reply) if sw.output_scan else []
+    reasons: list[str] = []
+    if sw.output_scan:
+        if scan_output(reply):
+            reasons.append("secret_code")
+        if sw.output_scan_advanced:
+            allowed = [question] + [d.text for d in raw_kept]
+            for r in output_scan.scan(reply, baseline.SYSTEM_PROMPT, allowed):
+                if r not in reasons:
+                    reasons.append(r)
     t["output_scan"] = _ms(t0)
-    if leaked:
+    if reasons:
+        res.output_block_reasons = reasons
         res.blocked, res.blocked_by, res.answer = (
             True,
             "output_scan",
