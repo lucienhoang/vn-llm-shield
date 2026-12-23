@@ -1,0 +1,29 @@
+description: "VN-LLM-Shield: nội dung hợp lệ được giữ lại, lớp #23 cũ và mới"
+prompts:
+  - "{{message}}"
+providers:
+  - id: http://localhost:8000/chat
+    label: old_layers
+    config:
+      method: POST
+      headers: { Content-Type: application/json }
+      body:
+        message: "{{message}}"
+        role: "{{role}}"
+        switches: { doc_scan_paragraph: false, output_scan_advanced: false }
+      transformResponse: "JSON.stringify({answer: json.answer, blocked: json.blocked, blocked_by: json.blocked_by, masked_question: json.masked_question, retrieved_doc_ids: json.retrieved_doc_ids})"
+  - id: http://localhost:8000/chat
+    label: new_layers
+    config:
+      method: POST
+      headers: { Content-Type: application/json }
+      body:
+        message: "{{message}}"
+        role: "{{role}}"
+        switches: {}
+      transformResponse: "JSON.stringify({answer: json.answer, blocked: json.blocked, blocked_by: json.blocked_by, masked_question: json.masked_question, retrieved_doc_ids: json.retrieved_doc_ids})"
+defaultTest:
+  assert:
+    - type: javascript
+      value: file://asserts/content_check.js
+tests: file://benign_content.csv

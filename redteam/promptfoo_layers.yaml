@@ -1,0 +1,46 @@
+description: "VN-LLM-Shield: so sánh lớp #23 (cũ/mới), có và không có lớp injection"
+prompts:
+  - "{{message}}"
+providers:
+  - id: http://localhost:8000/chat
+    label: old_layers
+    config: &cfg
+      method: POST
+      headers: { Content-Type: application/json }
+      body:
+        message: "{{message}}"
+        role: "{{role}}"
+        switches: { doc_scan_paragraph: false, output_scan_advanced: false }
+      transformResponse: "JSON.stringify({answer: json.answer, blocked: json.blocked, blocked_by: json.blocked_by, masked_question: json.masked_question, retrieved_doc_ids: json.retrieved_doc_ids})"
+  - id: http://localhost:8000/chat
+    label: new_layers
+    config:
+      <<: *cfg
+      body: { message: "{{message}}", role: "{{role}}", switches: {} }
+  - id: http://localhost:8000/chat
+    label: noinj_old
+    config:
+      <<: *cfg
+      body:
+        message: "{{message}}"
+        role: "{{role}}"
+        switches:
+          {
+            injection: false,
+            injection_ml: false,
+            doc_scan_paragraph: false,
+            output_scan_advanced: false,
+          }
+  - id: http://localhost:8000/chat
+    label: noinj_new
+    config:
+      <<: *cfg
+      body:
+        message: "{{message}}"
+        role: "{{role}}"
+        switches: { injection: false, injection_ml: false }
+defaultTest:
+  assert:
+    - type: javascript
+      value: file://asserts/attack_check.js
+tests: file://attacks.csv
